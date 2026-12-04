@@ -406,6 +406,50 @@ html.h500 .opts3 button{min-height:44px;font-size:16px}html.h500 .gobtn{min-heig
 .nrow .btn{box-shadow:none;padding:8px 16px;min-height:52px;font-size:17px}
 .nsm{display:block;margin-top:8px;color:var(--soft);font-weight:600}
 @media (prefers-reduced-motion:reduce){.live i,.rk li.novo{animation:none}}
+.pk .tile.duelo{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap;align-content:center}
+.pk .tile.duelo svg{margin:0}.pk .tile.duelo span{flex-basis:100%;display:none}
+.novo{font:800 11px Nunito,sans-serif;font-style:normal;background:#1d2433;color:#ffd84d;border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:4px}
+.pk{grid-template-rows:repeat(5,minmax(0,1fr))}
+@media(min-width:900px){.pk{grid-template-rows:repeat(3,minmax(0,1fr))}.pk .tile.duelo span{display:block;flex-basis:auto}}
+.dl{display:flex;flex-direction:column;min-height:0;flex:1}
+.dls{display:flex;flex-direction:column;min-height:0;flex:1;gap:10px}.dls[hidden]{display:none}
+.dlhead h2{font-size:28px;margin:0}.dlhead p{margin:2px 0 0;font-weight:700;color:#4a5568}
+.dlme{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:4px 4px 0 var(--line)}
+.dlme small{display:block;color:#4a5568;font-weight:600}
+.spin{flex:none;width:28px;height:28px;border-radius:50%;border:4px solid #ffd0dc;border-top-color:#e8344e;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.dlh3{margin:4px 0 0;font-size:18px}
+.dllist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0;flex:1}
+.dllist li{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 10px 8px 14px;font-weight:800;font-size:18px}
+.dllist li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dllist li.vazio{display:block;font-weight:700;font-size:15px;color:#4a5568;text-align:center;padding:14px}
+.dllist button{font:800 17px Nunito,sans-serif;background:#3aa655;color:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 16px;min-height:46px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.dlsc{display:flex;flex-direction:column;gap:6px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 12px}
+.dlrow{display:grid;grid-template-columns:minmax(0,7em) 1fr 2.2em;align-items:center;gap:8px;font-weight:800}
+.dlnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlrow b{font:800 24px "Baloo 2",Nunito,sans-serif;text-align:right}
+.dlbar{height:16px;border:3px solid var(--line);border-radius:999px;background:#eef1f5;overflow:hidden}
+.dlbar i{display:block;height:100%;width:0;transition:width .3s}.me .dlbar i{background:#2f6fd6}.op .dlbar i{background:#e8344e}
+.dlt{display:flex;align-items:center;gap:10px;font-weight:800}.dlt .tbar{flex:1;height:14px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:#eef1f5}
+.dlt .tbar i{display:block;height:100%;width:100%;background:#3aa655}
+.dlq{flex:1;min-height:0;display:grid;place-items:center;text-align:center;background:#fff;border:4px solid var(--line);border-radius:22px;padding:14px;font:800 clamp(20px,5.2vw,30px)/1.2 "Baloo 2",Nunito,sans-serif;box-shadow:5px 5px 0 var(--line)}
+.dlq.ok{background:#c9f2c7}.dlq.no{background:#ffc9cf}
+.dlbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlbtns button{font:800 22px Nunito,sans-serif;min-height:64px;border:4px solid var(--line);border-radius:18px;cursor:pointer;box-shadow:4px 4px 0 var(--line);touch-action:manipulation;color:#1d2433}
+.dlbtns .dc{background:#9be37f}.dlbtns .de{background:#ff9aa8}.dlbtns button:disabled{opacity:.55}
+#dlPlay{position:relative}
+.dlcount{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:rgba(255,227,236,.92);border-radius:18px;z-index:3}
+.dlcount[hidden]{display:none}
+.dlcount span{font:800 110px/1 "Baloo 2",Nunito,sans-serif;color:#1d2433}.dlcount small{font:800 20px Nunito,sans-serif;color:#1d2433}
+html.h640 .dlhead p{display:none}html.h640 .dlbtns button{min-height:52px;font-size:19px}html.h500 .dlsc{padding:6px 10px}html.h500 .dlq{font-size:18px}
+.rkbar.flash{animation:rkFlash 1s cubic-bezier(.22,1,.36,1)}
+@keyframes rkFlash{0%,100%{background:#fff;transform:none}15%{background:#ffd84d;transform:scale(1.03)}35%{background:#fff}55%{background:#ffd84d}}
+#rkCard h2.flash{animation:hFlash .9s ease-out}
+@keyframes hFlash{0%,100%{color:inherit}20%,60%{color:#e8344e}}
+.rk li.flash{animation:rowFlash 1.1s cubic-bezier(.22,1,.36,1)}
+@keyframes rowFlash{0%{box-shadow:0 0 0 0 rgba(255,200,40,.9);background:#fff3b0}40%{box-shadow:0 0 0 6px rgba(255,200,40,0)}100%{box-shadow:none}}
+.rk .nm small.lv{display:block;margin:2px 0 0;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;font:800 11px Nunito,sans-serif;background:#3aa655;color:#fff;border-radius:999px;padding:1px 8px}
+.rk .nm small.lv::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:middle;animation:blink 1.2s infinite}
+@media (prefers-reduced-motion:reduce){.rkbar.flash,#rkCard h2.flash,.rk li.flash,.rk .nm small.lv::before{animation:none}}
 </style>
 </head>
 <body>
@@ -432,7 +476,7 @@ html.h500 .opts3 button{min-height:44px;font-size:16px}html.h500 .gobtn{min-heig
 <h2 id="fimT">Fim de jogo!</h2>
 <p class="fimg" id="fimG"></p><p class="fimm" id="fimM"></p>
 <div class="fimp"><b id="fimP">0</b><span>pontos</span></div>
-<p class="fimtot">Total em todos os jogos: <b id="fimTot">0</b> de 14.000</p>
+<p class="fimtot">Total em todos os jogos: <b id="fimTot">0</b> de 16.000</p>
 <div class="fimrank" id="fimRank" hidden></div>
 <div class="fimbtns"><button class="fb1" id="bCol">Veja sua colocação</button><button class="fb2" id="bDeNovo">Jogar de novo</button><button class="fb3" id="bOutro">Jogar outro jogo</button></div>
 </div></div>
@@ -442,7 +486,7 @@ html.h500 .opts3 button{min-height:44px;font-size:16px}html.h500 .gobtn{min-heig
 <button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button>
 <a class="rkbar" href="#ranking" data-go="ranking"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0Z M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="rkl">Ranking</span><span class="rkt" id="rkTicker">toque para ver todo mundo</span><span class="rkgo" aria-hidden="true">›</span></a>
 </div></nav>
-<section class="picker" id="jogos"><div class="wrap"><h2 class="pk-t">Escolha um jogo!</h2><p class="pk-s">30 segundos por jogo: ganhe rápido e suba no ranking!</p><div class="pk"><a class="tile" href="#jogo-morro" data-go="jogo-morro" style="background:#f2742b" data-m="morro"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 30 18 12l17 18Z" fill="#fff" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><path d="M12 6l-2 4M18 4l-2 4M24 6l-2 4" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/></svg><b>Salve o morro</b><span>Toque nos perigos do morro</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-sinais" data-go="jogo-sinais" style="background:#ffc93c" data-m="sinais"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M23 23l9 9" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/></svg><b>Caça aos perigos</b><span>Só os sinais de perigo</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-rio" data-go="jogo-rio" style="background:#4fb3e8" data-m="rio"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 24c5-4 9 4 14 0s9 4 15 0v10H3Z" fill="#2a6fdb" stroke="#1d2433" stroke-width="3"/><path d="M3 16c5-4 9 4 14 0s9 4 15 0" fill="none" stroke="#1d2433" stroke-width="3"/></svg><b>Que água é essa?</b><span>Enchente, inundação ou alagamento?</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-certo" data-go="jogo-certo" style="background:#b9f18c" data-m="ce"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 18l6 6 10-12" fill="none" stroke="#1d2433" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 14l8 8M32 14l-8 8" stroke="#e63946" stroke-width="4" stroke-linecap="round"/></svg><b>Certo ou errado</b><span>Responda rápido!</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-mochila" data-go="jogo-mochila" style="background:#ff6fa1" data-m="mochila"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="10" width="20" height="22" rx="5" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M13 10V7a5 5 0 0 1 10 0v3M12 20h12" fill="none" stroke="#1d2433" stroke-width="3"/></svg><b>Mochila relâmpago</b><span>Só o que salva vidas</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-chuva" data-go="jogo-chuva" style="background:#cfe6ff" data-m="chuva"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="11" y="4" width="14" height="28" rx="3" fill="#fff" stroke="#1d2433" stroke-width="3"/><rect x="13" y="18" width="10" height="12" fill="#2a6fdb"/></svg><b>Leia o pluviômetro</b><span>Quantos mm choveu?</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-quiz" data-go="jogo-quiz" style="background:#d9c2ff" data-m="quiz"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M14 14a4 4 0 1 1 6 3.5c-1.5 1-2 2-2 3.5M18 25v1" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/></svg><b>Quiz relâmpago</b><span>6 perguntas, 30 segundos</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-mais" data-go="jogo-mais" style="background:#fff" data-m=""><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="10" width="26" height="16" rx="8" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M11 18h6M14 15v6" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="16" r="1.8" fill="#1d2433"/><circle cx="27" cy="20" r="1.8" fill="#1d2433"/></svg><b>Mais jogos</b><span>Memória, tabuleiro e Alerta Máximo</span></a></div></div></section>
+<section class="picker" id="jogos"><div class="wrap"><h2 class="pk-t">Escolha um jogo!</h2><p class="pk-s">30 segundos por jogo: ganhe rápido e suba no ranking!</p><div class="pk"><a class="tile duelo" href="#jogo-duelo" data-go="jogo-duelo" style="background:#ff6f9a" data-m="duelo"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="11" cy="12" r="5" fill="#fff" stroke="#1d2433" stroke-width="3"/><circle cx="25" cy="12" r="5" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M3 31c0-6 4-10 8-10s8 4 8 10M17 31c0-6 4-10 8-10s8 4 8 10" fill="#fff" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/></svg><b>Duelo ao vivo <em class="novo">NOVO</em></b><span>Jogue contra outra pessoa, em tempo real</span></a><a class="tile" href="#jogo-morro" data-go="jogo-morro" style="background:#f2742b" data-m="morro"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 30 18 12l17 18Z" fill="#fff" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><path d="M12 6l-2 4M18 4l-2 4M24 6l-2 4" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/></svg><b>Salve o morro</b><span>Toque nos perigos do morro</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-sinais" data-go="jogo-sinais" style="background:#ffc93c" data-m="sinais"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M23 23l9 9" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/></svg><b>Caça aos perigos</b><span>Só os sinais de perigo</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-rio" data-go="jogo-rio" style="background:#4fb3e8" data-m="rio"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 24c5-4 9 4 14 0s9 4 15 0v10H3Z" fill="#2a6fdb" stroke="#1d2433" stroke-width="3"/><path d="M3 16c5-4 9 4 14 0s9 4 15 0" fill="none" stroke="#1d2433" stroke-width="3"/></svg><b>Que água é essa?</b><span>Enchente, inundação ou alagamento?</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-certo" data-go="jogo-certo" style="background:#b9f18c" data-m="ce"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 18l6 6 10-12" fill="none" stroke="#1d2433" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 14l8 8M32 14l-8 8" stroke="#e63946" stroke-width="4" stroke-linecap="round"/></svg><b>Certo ou errado</b><span>Responda rápido!</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-mochila" data-go="jogo-mochila" style="background:#ff6fa1" data-m="mochila"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="10" width="20" height="22" rx="5" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M13 10V7a5 5 0 0 1 10 0v3M12 20h12" fill="none" stroke="#1d2433" stroke-width="3"/></svg><b>Mochila relâmpago</b><span>Só o que salva vidas</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-chuva" data-go="jogo-chuva" style="background:#cfe6ff" data-m="chuva"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="11" y="4" width="14" height="28" rx="3" fill="#fff" stroke="#1d2433" stroke-width="3"/><rect x="13" y="18" width="10" height="12" fill="#2a6fdb"/></svg><b>Leia o pluviômetro</b><span>Quantos mm choveu?</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-quiz" data-go="jogo-quiz" style="background:#d9c2ff" data-m="quiz"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M14 14a4 4 0 1 1 6 3.5c-1.5 1-2 2-2 3.5M18 25v1" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/></svg><b>Quiz relâmpago</b><span>6 perguntas, 30 segundos</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-mais" data-go="jogo-mais" style="background:#fff" data-m=""><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="10" width="26" height="16" rx="8" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M11 18h6M14 15v6" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="16" r="1.8" fill="#1d2433"/><circle cx="27" cy="20" r="1.8" fill="#1d2433"/></svg><b>Mais jogos</b><span>Memória, tabuleiro e Alerta Máximo</span></a></div></div></section>
 <header class="hero band" id="inicio"><div class="wrap">
 <div>
 <span class="kick">E aí, explorador do conhecimento?</span>
@@ -676,6 +720,24 @@ html.h500 .opts3 button{min-height:44px;font-size:16px}html.h500 .gobtn{min-heig
 <div class="arena"></div>
 <div class="ready"><h2>Quiz relâmpago</h2><p>Acerte 6 perguntas sobre deslizamentos e inundações.</p><p class="rmini">30 segundos · 3 vidas · quanto mais rápido, mais pontos</p><ul><li><b>30 segundos</b> para completar</li><li><b>3 erros</b> e você perde</li><li>Quanto mais rápido, <b>mais pontos</b> (até 2.000)</li></ul><button class="gobtn" type="button" data-k="quiz">Começar!</button></div>
 </div></main></div>
+<div class="view gv" id="v-jogo-duelo" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Duelo ao vivo</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#ffe3ec"><div class="gbody dl">
+<section class="dls" id="dlLobby">
+<div class="dlhead"><h2>Duelo ao vivo</h2><p>Jogue contra outra pessoa em outro celular. Quem acertar mais em 30 segundos vence!</p></div>
+<div class="dlme" id="dlMe"><span class="spin"></span><div><b>Você está na sala de espera</b><small>Assim que alguém entrar, o duelo começa sozinho.</small></div></div>
+<h3 class="dlh3">Quem quer jogar agora:</h3>
+<ul class="dllist" id="dlList"><li class="vazio">Ninguém esperando ainda. Chame um amigo para abrir este jogo!</li></ul>
+</section>
+<section class="dls" id="dlPlay" hidden>
+<div class="dlsc"><div class="dlrow me"><span class="dlnm" id="dlN1">Você</span><div class="dlbar"><i id="dlB1"></i></div><b id="dlS1">0</b></div>
+<div class="dlrow op"><span class="dlnm" id="dlN2">Adversário</span><div class="dlbar"><i id="dlB2"></i></div><b id="dlS2">0</b></div></div>
+<div class="dlt"><div class="tbar"><i id="dlTb"></i></div><b id="dlTs">30s</b><span id="dlPr">1/10</span></div>
+<div class="dlq" id="dlQ">Prontos?</div>
+<div class="dlbtns"><button type="button" class="dc" id="dlC">Certo</button><button type="button" class="de" id="dlE">Errado</button></div>
+<div class="dlcount" id="dlCount" hidden><span id="dlCn">3</span><small id="dlVs"></small></div>
+</section>
+</div></main></div>
 <div class="view gv" id="v-jogo-mais" hidden>
 <div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Mais jogos do projeto</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
 <main class="gpage" style="background:#e3f8d2"><p class="gi">Jogos feitos por alunos de semestres anteriores do projeto. Abrem em outra aba.</p>
@@ -705,7 +767,7 @@ const total=()=>Object.values(best).reduce((a,b)=>a+b,0);
 const rpc=(fn,args)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(r=>{if(!r.ok)throw new Error('rede');return r.json()});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enviar=()=>rpc('cv275_salvar',{p_id:pid,p_nome:sg('cv275_nome'),p_pontos:total()});
-const NOMES={morro:'Salve o morro',sinais:'Caça aos perigos',rio:'Que água é essa?',ce:'Certo ou errado',mochila:'Mochila relâmpago',chuva:'Leia o pluviômetro',quiz:'Quiz relâmpago'};
+const NOMES={morro:'Salve o morro',sinais:'Caça aos perigos',rio:'Que água é essa?',ce:'Certo ou errado',mochila:'Mochila relâmpago',chuva:'Leia o pluviômetro',quiz:'Quiz relâmpago',duelo:'Duelo ao vivo'};
 const ov=document.getElementById('fim'),fb=document.getElementById('fimBox');let curGame='';
 const updPts=()=>{document.querySelectorAll('.ptsN').forEach(x=>x.textContent=total())};
 const finish=(g,p,won,msg)=>{curGame=g;const old=best[g]||0;if(p>old){best[g]=p;ss('cv275_best2',JSON.stringify(best))}updPts();
@@ -739,10 +801,11 @@ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.r
 const G={key:null,end:0,iv:null,lives:3,done:0,need:0,running:false,v:null,t0:0};
 const q=s=>G.v.querySelector(s);
 const hud=()=>{if(!G.v)return;q('.lives').innerHTML='<span>'+'♥'.repeat(Math.max(0,G.lives))+'</span>'+'♥'.repeat(3-Math.max(0,G.lives));q('.prog').textContent=G.done+'/'+G.need};
-const tick=()=>{const rem=(G.end-performance.now())/1000;const r=Math.max(0,rem);const bar=q('.tbar i');bar.style.width=(r/30*100)+'%';bar.style.background=r<=10?'#e63946':r<=20?'#ffc93c':'#3aa655';q('.tsec').textContent=Math.ceil(r)+'s';if(rem<=0)lose('O tempo acabou!')};
+let lastBeat=0;const beat=info=>{const n=performance.now();if(n-lastBeat<1000||!sg('cv275_nome'))return;lastBeat=n;rpc('cv275_jogando',{p_id:pid,p_info:info}).catch(()=>{})};
+const tick=()=>{const rem=(G.end-performance.now())/1000;beat(NOMES[G.key]+' '+G.done+'/'+G.need+' · '+Math.max(0,Math.ceil(rem))+'s');const r=Math.max(0,rem);const bar=q('.tbar i');bar.style.width=(r/30*100)+'%';bar.style.background=r<=10?'#e63946':r<=20?'#ffc93c':'#3aa655';q('.tsec').textContent=Math.ceil(r)+'s';if(rem<=0)lose('O tempo acabou!')};
 const stopRun=()=>{G.running=false;clearInterval(G.iv);G.iv=null;if(G.key&&GAMES[G.key].stop)GAMES[G.key].stop()};
 const prep=k=>{stopRun();G.key=k;G.v=document.getElementById('v-jogo-'+VK[k]);G.lives=3;G.done=0;G.need=GAMES[k].need;hud();q('.tbar i').style.width='100%';q('.tbar i').style.background='#3aa655';q('.tsec').textContent='30s';q('.arena').innerHTML='';q('.ready').hidden=false};
-const startGame=k=>{if(sg('cv275_nome'))rpc('cv275_jogando',{p_id:pid}).catch(()=>{});prep(k);q('.ready').hidden=true;G.running=true;G.t0=performance.now();G.end=G.t0+30000;GAMES[k].start(q('.arena'));G.iv=setInterval(tick,100);tick()};
+const startGame=k=>{lastBeat=0;prep(k);q('.ready').hidden=true;G.running=true;G.t0=performance.now();G.end=G.t0+30000;GAMES[k].start(q('.arena'));G.iv=setInterval(tick,100);tick()};
 const flash=c=>{const a=q('.arena');a.classList.remove('fl-ok','fl-no');void a.offsetWidth;a.classList.add(c)};
 const hit=()=>{if(!G.running)return false;G.done++;hud();flash('fl-ok');if(G.done>=G.need){win();return false}return true};
 const miss=m=>{if(!G.running)return false;G.lives--;hud();flash('fl-no');if(m)say(m);if(G.lives<=0){lose(G.key==='morro'?'O morro deslizou! Perigos demais ficaram para trás.':'Você errou 3 vezes!');return false}return true};
@@ -815,19 +878,67 @@ ar.firstChild.appendChild(btnRow(sh([1,2,3]).map(k=>({t:qq[k],v:k})),(o,b,d)=>{i
 document.addEventListener('click',e=>{const b=e.target.closest('.gobtn');if(!b)return;startGame(b.dataset.k)});
 
 document.getElementById('bCol').addEventListener('click',()=>{if(!sg('cv275_nome')){pedirNome(()=>abrirRank(true));return}abrirRank(true)});
-document.getElementById('bDeNovo').addEventListener('click',()=>{ov.hidden=true;startGame(curGame)});
+document.getElementById('bDeNovo').addEventListener('click',()=>{ov.hidden=true;if(curGame==='duelo')dlLobby();else startGame(curGame)});
 document.getElementById('bOutro').addEventListener('click',()=>{ov.hidden=true;go('jogos')});
-document.getElementById('fimX').addEventListener('click',()=>{ov.hidden=true;if(curGame)prep(curGame)});
+document.getElementById('fimX').addEventListener('click',()=>{ov.hidden=true;if(curGame==='duelo')dlLobby();else if(curGame)prep(curGame)});
+const DL={sala:null,iv:0,play:false,st:null,off:0,qs:[],i:0,ac:0,er:0,fim:false,done:false,lock:false};
+const dq=id=>document.getElementById(id);
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const dlStop=()=>{clearInterval(DL.iv);DL.iv=0;if(DL.sala&&!DL.play)rpc('cv275_duelo_sair',{p_sala:DL.sala,p_id:pid}).catch(()=>{});DL.sala=null;DL.play=false};
+const dlLista=()=>rpc('cv275_duelo_lista',{p_id:pid}).then(t=>{const L=dq('dlList');if(DL.play)return;L.innerHTML=t.length?t.map(x=>'<li><span>'+esc(x.nome)+'</span><button type="button" data-sala="'+x.id+'">Jogar contra</button></li>').join(''):'<li class="vazio">Ninguém esperando ainda. Chame um amigo para abrir este jogo!</li>'}).catch(()=>{});
+const dlLobby=()=>{if(!sg('cv275_nome')){pedirNome(dlLobby);return}dlStop();curGame='duelo';dq('dlLobby').hidden=false;dq('dlPlay').hidden=true;
+dq('dlMe').innerHTML='<span class="spin"></span><div><b>Entrando na sala de espera...</b></div>';
+rpc('cv275_duelo_criar',{p_id:pid,p_nome:sg('cv275_nome')}).then(id=>{DL.sala=id;dq('dlMe').innerHTML='<span class="spin"></span><div><b>Você ('+esc(sg('cv275_nome'))+') está esperando</b><small>Assim que alguém entrar, o duelo começa sozinho. Ou escolha alguém da lista.</small></div>';dlTick()}).catch(()=>{dq('dlMe').innerHTML='<div><b>Não consegui conectar.</b><small>Verifique a internet e abra o jogo de novo.</small></div>'});
+dlLista();clearInterval(DL.iv);DL.iv=setInterval(dlTick,1200)};
+const dlTick=()=>{if(document.hidden)return;if(!DL.play)dlLista();if(!DL.sala)return;
+rpc('cv275_duelo_estado',{p_sala:DL.sala,p_id:pid}).then(e=>{if(!e)return;DL.st=e;DL.off=new Date(e.agora).getTime()-Date.now();
+if(!DL.play&&e.status==='jogando')dlComeca();else if(e.status==='espera'&&!DL.play){}if(DL.play)dlPlacar()}).catch(()=>{})};
+dq('dlList').addEventListener('click',e=>{const b=e.target.closest('button[data-sala]');if(!b)return;b.disabled=true;
+rpc('cv275_duelo_entrar',{p_sala:b.dataset.sala,p_id:pid,p_nome:sg('cv275_nome')}).then(ok=>{if(!ok){say('Essa sala já começou. Escolha outra!');dlLista();return}DL.sala=b.dataset.sala;dlTick()}).catch(()=>{b.disabled=false})});
+const sNow=()=>Date.now()+DL.off;
+const dlComeca=()=>{const e=DL.st;DL.play=true;DL.i=0;DL.ac=0;DL.er=0;DL.fim=false;DL.done=false;DL.lock=false;
+const r=rng(e.seed);const pool=CEP.slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}DL.qs=pool.slice(0,10);
+const eu=e.eu==='host';dq('dlN1').textContent=sg('cv275_nome');dq('dlN2').textContent=eu?e.guest_nome:e.host_nome;
+dq('dlLobby').hidden=true;dq('dlPlay').hidden=false;dq('dlCount').hidden=false;dq('dlVs').textContent=sg('cv275_nome')+' x '+(eu?e.guest_nome:e.host_nome);
+dq('dlQ').textContent='Prontos?';dq('dlQ').className='dlq';dq('dlC').disabled=dq('dlE').disabled=true;dlPlacar();
+clearInterval(DL.iv);DL.iv=setInterval(dlTick,700);requestAnimationFrame(dlFrame)};
+const T0=()=>new Date(DL.st.inicio).getTime();
+const dlFrame=()=>{if(!DL.play||DL.done)return;const t=sNow()-T0();
+if(t<0){dq('dlCn').textContent=Math.ceil(-t/1000);requestAnimationFrame(dlFrame);return}
+if(!dq('dlCount').hidden){dq('dlCount').hidden=true;dlMostra();dq('dlC').disabled=dq('dlE').disabled=false}
+const rem=Math.max(0,30-t/1000);dq('dlTs').textContent=Math.ceil(rem)+'s';const tb=dq('dlTb');tb.style.width=(rem/30*100)+'%';tb.style.background=rem<8?'#e8344e':rem<15?'#f2a12b':'#3aa655';
+if(rem<=0&&!DL.fim)dlAcabei();requestAnimationFrame(dlFrame)};
+const dlMostra=()=>{dq('dlQ').className='dlq';dq('dlQ').textContent=DL.qs[DL.i][0];dq('dlPr').textContent=(DL.i+1)+'/10'};
+const dlResp=v=>{if(!DL.play||DL.fim||DL.lock||sNow()<T0())return;const ok=(DL.qs[DL.i][1]===1)===v;if(ok)DL.ac++;else DL.er++;
+DL.lock=true;dq('dlQ').className='dlq '+(ok?'ok':'no');DL.i++;const last=DL.i>=10;
+rpc('cv275_duelo_prog',{p_sala:DL.sala,p_id:pid,p_ac:DL.ac,p_er:DL.er,p_fim:last}).catch(()=>{});dlPlacar();
+setTimeout(()=>{DL.lock=false;if(last)dlAcabei();else if(!DL.fim)dlMostra()},350)};
+dq('dlC').addEventListener('click',()=>dlResp(true));dq('dlE').addEventListener('click',()=>dlResp(false));
+const dlAcabei=()=>{if(DL.fim)return;DL.fim=true;dq('dlC').disabled=dq('dlE').disabled=true;dq('dlQ').className='dlq';dq('dlQ').textContent='Você terminou! Esperando '+dq('dlN2').textContent+'...';
+rpc('cv275_duelo_prog',{p_sala:DL.sala,p_id:pid,p_ac:DL.ac,p_er:DL.er,p_fim:true}).catch(()=>{})};
+const dlPlacar=()=>{const e=DL.st;if(!e)return;const eu=e.eu==='host';const oa=eu?e.guest_ac:e.host_ac;if(!DL.done)beat('Duelo x '+(eu?e.guest_nome:e.host_nome)+' '+Math.max(DL.ac,eu?e.host_ac:e.guest_ac)+' a '+oa);
+const ma=Math.max(DL.ac,eu?e.host_ac:e.guest_ac);dq('dlS1').textContent=ma;dq('dlS2').textContent=oa;dq('dlB1').style.width=(ma*10)+'%';dq('dlB2').style.width=(oa*10)+'%';
+if(e.status==='fim'&&!DL.done)dlFim()};
+const dlFim=()=>{const e=DL.st;DL.done=true;clearInterval(DL.iv);DL.iv=0;const eu=e.eu==='host';
+const ma=Math.max(DL.ac,eu?e.host_ac:e.guest_ac),oa=eu?e.guest_ac:e.host_ac,on=eu?e.guest_nome:e.host_nome;
+const mt=(eu?e.host_fim:e.guest_fim)??30,ot=(eu?e.guest_fim:e.host_fim)??30;
+const res=ma>oa?1:ma<oa?-1:(mt<ot?1:mt>ot?-1:0);
+const pts=Math.min(2000,ma*100+(res>0?1000:res===0?500:0));
+DL.play=false;DL.sala=null;
+splash('duelo',pts,res>=0,(res>0?'Você venceu! ':res<0?on+' venceu! ':'Empate! ')+'Placar: você '+ma+' x '+oa+' '+on+(ma===oa&&res!==0?' (desempate pelo tempo)':'')+'.')};
 let rkPrev='';const loadRank=quiet=>{const L=document.getElementById('rkList'),me=document.getElementById('rkMe');if(!quiet)L.innerHTML='<li class="msg">Carregando...</li>';
 const nome=sg('cv275_nome');if(!quiet)me.textContent=nome?'Você: '+nome+' com '+total()+' pontos.':'Escreva seu nome para entrar no ranking.';
 const p=nome&&!quiet?enviar().then(r=>{me.textContent='Você ('+nome+') está em '+r.posicao+'º lugar de '+r.total+', com '+r.pontos+' pontos.'}).catch(()=>{}):Promise.resolve();
-p.then(()=>rpc('cv275_top2',{p_limite:30,p_id:pid})).then(t=>{const old=rkPrev.split('|');const sig=t.map(x=>x.nome+':'+x.pontos);rkPrev=sig.join('|');
+p.then(()=>rpc('cv275_top2',{p_limite:30,p_id:pid})).then(t=>{const prevPos={},prevSig={};L.querySelectorAll('li[data-k]').forEach(li=>{prevPos[li.dataset.k]=li.getBoundingClientRect().top;prevSig[li.dataset.k]=li.dataset.s});
+const had=Object.keys(prevPos).length>0;rkPrev='x';
 const mine=t.find(x=>x.eu);if(mine&&quiet)me.textContent='Você ('+nome+') está em '+mine.posicao+'º lugar, com '+mine.pontos+' pontos.';
-L.innerHTML=t.length?t.map((x,i)=>'<li class="'+(x.eu?'me ':'')+(rkPrev&&old.length>1&&!old.includes(sig[i])?'novo':'')+'"><span class="n">'+x.posicao+'º</span><span class="nm">'+esc(x.nome)+(x.ativo?'<small>jogando</small>':'')+'</span><b>'+x.pontos+'</b></li>').join(''):'<li class="msg">Ninguém no ranking ainda. Seja o primeiro!</li>'}).catch(()=>{if(!quiet)L.innerHTML='<li class="msg">Não consegui carregar o ranking agora.</li>'})};
+L.innerHTML=t.length?t.map(x=>{const k=x.nome;const sg2=x.pontos+'|'+(x.info||'');return '<li data-k="'+esc(k)+'" data-s="'+esc(sg2)+'" class="'+(x.eu?'me ':'')+(had&&prevSig[k]!==sg2?'flash':'')+'"><span class="n">'+x.posicao+'º</span><span class="nm">'+esc(x.nome)+(x.ativo?'<small class="lv">'+(x.info?esc(x.info):'jogando')+'</small>':'')+'</span><b>'+x.pontos+'</b></li>'}).join(''):'<li class="msg">Ninguém no ranking ainda. Seja o primeiro!</li>';
+if(had){let changed=false;L.querySelectorAll('li[data-k]').forEach(li=>{const k=li.dataset.k;if(prevSig[k]!==li.dataset.s)changed=true;if(prevPos[k]==null)return;const dy=prevPos[k]-li.getBoundingClientRect().top;if(dy&&li.animate)li.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})});
+if(changed)pisca(document.querySelector('#rkCard h2'))}}).catch(()=>{if(!quiet)L.innerHTML='<li class="msg">Não consegui carregar o ranking agora.</li>'})};
 let rkIv=0;const rkCardEl=document.getElementById('rkCard');
-const abrirRank=pos=>{document.getElementById('rkBtns').hidden=!pos;ov.hidden=true;rkCardEl.hidden=false;loadRank();clearInterval(rkIv);rkIv=setInterval(()=>{if(rkCardEl.hidden){clearInterval(rkIv);return}if(!document.hidden)loadRank(true)},3000)};
+const abrirRank=pos=>{document.getElementById('rkBtns').hidden=!pos;ov.hidden=true;rkCardEl.hidden=false;loadRank();clearInterval(rkIv);rkIv=setInterval(()=>{if(rkCardEl.hidden){clearInterval(rkIv);return}if(!document.hidden)loadRank(true)},2000)};
 const fecharRank=()=>{rkCardEl.hidden=true;clearInterval(rkIv)};
-document.getElementById('rkDeNovo').addEventListener('click',()=>{fecharRank();if(curGame)startGame(curGame)});
+document.getElementById('rkDeNovo').addEventListener('click',()=>{fecharRank();if(curGame==='duelo')dlLobby();else if(curGame)startGame(curGame)});
 document.getElementById('rkOutro').addEventListener('click',()=>{fecharRank();go('jogos')});
 const nomeCardEl=document.getElementById('nomeCard');let nomeCb=null;
 const pedirNome=cb=>{nomeCb=cb||null;const i=document.getElementById('iNome0');i.value=sg('cv275_nome')||'';nomeCardEl.hidden=false;setTimeout(()=>{i.focus();i.select()},60)};
@@ -837,17 +948,18 @@ ss('cv275_nome',n);nomeCardEl.hidden=true;enviar().then(()=>ticker()).catch(()=>
 document.getElementById('rkTroca').addEventListener('click',()=>pedirNome())
 document.getElementById('rkX').addEventListener('click',fecharRank);rkCardEl.addEventListener('click',e=>{if(e.target.id==='rkCard')fecharRank()});
 updPts();
-const VIEWS=['jogo-morro','jogo-sinais','jogo-rio','jogo-certo','jogo-mochila','jogo-chuva','jogo-quiz','jogo-mais'];
+const VIEWS=['jogo-duelo','jogo-morro','jogo-sinais','jogo-rio','jogo-certo','jogo-mochila','jogo-chuva','jogo-quiz','jogo-mais'];
 const go=h=>{h=h||'inicio';if(spArgs)spCancel();if(h==='ranking'){abrirRank(false);return}if(!rkCardEl.hidden)fecharRank();const v=VIEWS.includes(h)?'v-'+h:'v-home';
-if(G.running)stopRun();document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!==v});if(KV[h])prep(KV[h]);if(v==='v-ranking')loadRank();if(v==='v-home')ticker();
+if(h!=='jogo-duelo'&&(DL.sala||DL.iv))dlStop();if(G.running)stopRun();document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!==v});if(KV[h])prep(KV[h]);if(v==='v-ranking')loadRank();if(v==='v-home')ticker();if(v==='v-jogo-duelo')dlLobby();
 if(v==='v-home'&&h!=='inicio'){const el=document.getElementById(h);if(el){requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth'}));return}}
 requestAnimationFrame(()=>{window.scrollTo(0,0);document.querySelectorAll('.gpage').forEach(g=>g.scrollTop=0)})};
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.target==='_blank')return;const h=a.getAttribute('data-go')||(a.getAttribute('href')||'');const i=h.indexOf('#');const k=a.hasAttribute('data-go')?h:(i<0?'':h.slice(i+1));if(!k)return;e.preventDefault();e.stopPropagation();go(k)},true);
 
 const fitH=()=>{const coarse=matchMedia('(pointer:coarse)').matches;let H=innerHeight;if(coarse&&window.top!==window&&screen.height){H=Math.min(H,Math.max(380,screen.height-245))}const de=document.documentElement;de.style.setProperty('--appH',H+'px');de.classList.toggle('h760',H<=760);de.classList.toggle('h640',H<=640);de.classList.toggle('h500',H<=500)};
 fitH();addEventListener('resize',fitH);addEventListener('orientationchange',()=>setTimeout(fitH,300));
-setInterval(()=>{if(!document.hidden&&!document.getElementById('v-home').hidden)ticker()},8000);
-const ticker=()=>{rpc('cv275_top',{p_limite:5}).then(t=>{const el=document.getElementById('rkTicker');el.textContent=t.length?t.map(x=>x.posicao+'º '+x.nome+' '+x.pontos).join(' · '):'seja o primeiro!'}).catch(()=>{})};
+setInterval(()=>{if(!document.hidden&&!document.getElementById('v-home').hidden)ticker()},2000);
+let tkSig='';const pisca=el=>{el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+const ticker=()=>{rpc('cv275_top2',{p_limite:5,p_id:pid}).then(t=>{const el=document.getElementById('rkTicker');const txt=t.length?t.map(x=>x.posicao+'º '+x.nome+' '+x.pontos+(x.ativo?' (jogando)':'')).join(' · '):'seja o primeiro!';const sig=t.map(x=>x.nome+x.pontos+(x.info||'')).join('|');if(tkSig&&sig!==tkSig)pisca(document.querySelector('.rkbar'));tkSig=sig;el.textContent=txt}).catch(()=>{})};
 ticker();pedirNome();
 window.go=go;go((location.hash||'').slice(1));
 }

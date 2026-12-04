@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prevenir é Proteger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, clear, for kids 11–14 and their teachers; never scary.
+   IDEA: the pages of the project's cartilha — bold comic panels with chunky outlines.
+   PICTURE: a rainy hillside scene: morro, casas, rio, nuvem; the river level animates.
+   COLOUR and TYPE: sky blue ground, sun yellow, earth orange, water blue, leaf green for trees only; Baloo 2 + Nunito.
+   LAYOUT: sticky colourful nav, hero scene, one coloured band per topic, cards in panels. */
+:root{color-scheme:light;
+--bg:#fffaf0;--ink:#1d2433;--soft:#4a5568;
+--card:#ffffff;--line:#1d2433;
+--sky:#4fb3e8;--sun:#ffc93c;--earth:#f2742b;--water:#2a6fdb;--leaf:#3aa655;--red:#e63946;--pink:#ff6fa1}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(32px,4.5vw,48px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:9;background:var(--water);border-bottom:4px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:10px max(3vw,12px);overflow-x:auto}
+nav .logo{flex:none;font:800 22px "Baloo 2";color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap;padding-right:12px}
+nav a.t{flex:none;color:#1d2433;text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;border:3px solid var(--line);min-height:40px;display:flex;align-items:center}
+nav a.t:nth-of-type(2){background:#fff}nav a.t:nth-of-type(3){background:var(--earth)}nav a.t:nth-of-type(4){background:var(--sky)}nav a.t:nth-of-type(5){background:var(--sun)}
+nav a.t:nth-of-type(6){background:var(--pink)}nav a.t:nth-of-type(7){background:#b9f18c}nav a.t:nth-of-type(8){background:#d9c2ff}nav a.t:nth-of-type(9){background:#fff}
+nav a.t:focus-visible,button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.hero{background:var(--sky);color:#1d2433;border-bottom:4px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.hero .kick{display:inline-block;background:#fff;border:3px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;margin-bottom:14px}
+.hero p{font-size:19px}
+.calls{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.call{background:var(--red);color:#fff;border:4px solid var(--line);border-radius:18px;padding:10px 18px;box-shadow:5px 5px 0 var(--line)}
+.call b{display:block;font:800 40px/1 "Baloo 2"}.call span{font-weight:800}
+.call b{font-size:clamp(28px,8vw,40px)}.call.y{background:var(--sun);color:#1d2433}.call.g{background:#fff;color:#1d2433}
+.scene{width:100%;aspect-ratio:6/5;border:4px solid var(--line);border-radius:28px;background:#bfe6ff;box-shadow:8px 8px 0 var(--line);overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.drop{animation:rain 1.1s linear infinite}
+@keyframes rain{from{transform:translateY(-30px)}to{transform:translateY(60px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}html{scroll-behavior:auto}}
+.b-earth{background:#ffe1cc}.b-water{background:#d8ebff}.b-sun{background:#fff1c2}
+.b-pink{background:#ffe0ec}.b-green{background:#e3f8d2}
+.tag{display:inline-block;font:800 15px Nunito;border:3px solid var(--line);border-radius:999px;padding:3px 12px;margin-bottom:10px;color:#1d2433}
+.intro{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin:22px 0}
+.card{background:var(--card);border:4px solid var(--line);border-radius:22px;padding:20px;box-shadow:6px 6px 0 var(--line)}
+.card h3{margin-bottom:6px}.card p{margin:0;color:var(--soft)}
+.ic{width:56px;height:56px;border:3px solid var(--line);border-radius:16px;display:grid;place-items:center;margin-bottom:12px}
+.ic svg{width:34px;height:34px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:22px}
+.panel{border:4px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:6px 6px 0 var(--line);color:#1d2433}
+.panel ul,.panel ol{margin:0;padding-left:1.2em}.panel li{margin:.45em 0}
+.p-red{background:#ffd0d4}.p-yel{background:#fff0a8}.p-blu{background:#cfe6ff}.p-grn{background:#d5f5c4}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.fs div{border:3px solid var(--line);border-radius:16px;padding:12px;text-align:center;font-weight:700;color:#1d2433}
+.fs b{display:block;font:800 26px "Baloo 2"}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tabs button{font:800 16px Nunito;border:3px solid var(--line);border-radius:999px;padding:10px 18px;min-height:46px;background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--water);color:#fff;box-shadow:4px 4px 0 var(--line)}
+.river{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center}
+.river .fig{border:4px solid var(--line);border-radius:24px;overflow:hidden;background:#bfe6ff;box-shadow:6px 6px 0 var(--line);aspect-ratio:16/10}
+.river svg{width:100%;height:100%;display:block}
+#lvl,#street{transition:all .7s ease}
+.big{font:800 28px "Baloo 2";margin-bottom:6px}
+.bag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
+.bag label{display:flex;gap:12px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:700;cursor:pointer;min-height:56px}
+.bag input{width:24px;height:24px;accent-color:var(--leaf);flex:none}
+.meter{height:22px;border:3px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:var(--leaf);transition:width .4s}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:24px 0}
+.num{background:var(--card);border:4px solid var(--line);border-radius:22px;padding:18px;box-shadow:6px 6px 0 var(--line)}
+.num b{display:block;font:800 clamp(40px,5vw,56px)/1 "Baloo 2";color:var(--earth)}
+.num span{font-weight:700;color:var(--soft)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:20px 0}
+.game{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1d2433;border:4px solid var(--line);border-radius:22px;padding:20px;box-shadow:6px 6px 0 var(--line);transition:transform .15s}
+.game:hover{transform:translate(-2px,-2px)}
+.game h3{margin:0}.game small{font-weight:700;opacity:.8}
+.game .go{margin-top:auto;align-self:flex-start;background:#1d2433;color:#fff;font-weight:800;border-radius:999px;padding:8px 16px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border:4px solid var(--line);border-radius:20px;padding:18px 18px 18px 74px;position:relative;min-height:96px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--sun);border:3px solid var(--line);display:grid;place-items:center;font:800 22px "Baloo 2";color:#1d2433}
+.quiz{background:var(--card);border:4px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:8px 8px 0 var(--line);max-width:760px}
+.qtop{display:flex;justify-content:space-between;font-weight:800;color:var(--soft);margin-bottom:8px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opts button{text-align:left;font:700 17px Nunito;border:3px solid var(--line);border-radius:16px;padding:12px 16px;min-height:52px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button.ok{background:#b9f18c;color:#1d2433}.opts button.no{background:#ffb3ba;color:#1d2433}
+.fb{min-height:1.6em;font-weight:800}
+.btn{font:800 17px Nunito;border:3px solid var(--line);border-radius:999px;padding:10px 22px;min-height:48px;background:var(--earth);color:#1d2433;cursor:pointer;box-shadow:4px 4px 0 var(--line)}
+.sim{background:var(--card);border:4px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,28px);box-shadow:8px 8px 0 var(--line);display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:22px;align-items:center;margin-top:16px}
+.sim input[type=range]{width:100%;height:44px;accent-color:var(--water)}
+.sim .mm{font:800 clamp(40px,6vw,60px)/1 "Baloo 2"}
+.risk{display:inline-block;margin-top:8px;font-weight:800;border:3px solid var(--line);border-radius:999px;padding:6px 14px;color:#1d2433}
+.tube{height:220px;border:4px solid var(--line);border-radius:0 0 20px 20px;background:#eef7ff;position:relative;overflow:hidden}
+.tube i{position:absolute;left:0;right:0;bottom:0;background:var(--water);transition:height .3s}
+.tube b{position:absolute;left:6px;font-size:12px;color:#1d2433}
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:16px}
+.char{background:var(--card);border:4px solid var(--line);border-radius:22px;padding:18px;box-shadow:6px 6px 0 var(--line);display:flex;gap:14px;align-items:center}
+.av{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font:800 28px "Baloo 2";color:#1d2433}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.links a{display:block;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:800;text-decoration:none;min-height:56px}
+.links a small{display:block;font-weight:600;color:var(--soft)}
+.tl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.tl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;background:var(--card);border:4px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:5px 5px 0 var(--line)}
+.tl time{font:800 22px "Baloo 2";color:var(--water);white-space:nowrap}
+.tl h3{font-size:21px;margin:0 0 4px}.tl p{margin:0;color:var(--soft)}
+.b-lilac{background:#efe6ff}
+@media(max-width:600px){.sim{grid-template-columns:1fr}.tube{height:140px}.tl li{grid-template-columns:1fr;gap:4px}}
+.lab{display:grid;gap:14px}
+.ctrl{background:#fff;border:4px solid var(--line);border-radius:22px;padding:14px;box-shadow:6px 6px 0 var(--line);color:#1d2433}
+.lab-t{font-weight:800;margin:0 0 10px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pill{font:800 16px Nunito;border:3px solid var(--line);border-radius:16px;min-height:52px;padding:8px;background:var(--sky);color:#1d2433;cursor:pointer;touch-action:manipulation}
+.pill:active{transform:translateY(2px)}
+#bSun{background:var(--sun)}#bTree{background:#b9f18c}#bDren{background:#cfe6ff}
+.pill.tog[aria-pressed=true]{box-shadow:inset 0 0 0 3px #1d2433;outline:3px solid var(--leaf)}
+.fsbox{display:flex;gap:12px;align-items:center;margin-top:12px}
+.fsbox>div:first-child{flex:none}.fsbox b{display:block;font:800 26px/1 "Baloo 2"}.fsbox span{font-weight:700;font-size:14px}
+.fsm{flex:1;margin:0}.fsm i{background:var(--leaf)}
+.hint{margin:8px 0 0;font-size:15px;font-weight:700}
+#mass{transition:transform 1.2s cubic-bezier(.5,0,.7,1)}
+#mass.slid{transform:translate(70px,60px) rotate(6deg)}
+#boom,#crack,#trees,#dren{transition:opacity .4s}
+.drop2{animation:rain .8s linear infinite}
+.game2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:center;margin-top:26px;background:#fff0a8;border:4px solid var(--line);border-radius:24px;padding:20px;box-shadow:6px 6px 0 var(--line);color:#1d2433}
+.found{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px}
+.found li{border:3px solid var(--line);border-radius:12px;padding:6px 10px;background:#fff;font-weight:700;opacity:.55}
+.found li.ok{opacity:1;background:#b9f18c}
+.spot{border:4px solid var(--line);border-radius:18px;overflow:hidden;background:#bfe6ff}
+.spot svg{display:block;width:100%;height:auto}
+.hs circle{fill:transparent;stroke:transparent;stroke-width:5;cursor:pointer}
+.hs circle.ok{stroke:#e63946;fill:rgba(255,201,60,.35)}
+.ce{display:grid;gap:12px;margin-top:12px}
+.ceq{background:var(--card);border:4px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.ceq p{margin:0;font-weight:700}
+.ceq .bs{display:flex;gap:8px}
+.ceq button{font:800 16px Nunito;min-height:48px;min-width:84px;border:3px solid var(--line);border-radius:14px;cursor:pointer;color:#1d2433;touch-action:manipulation}
+.ceq button.c{background:#b9f18c}.ceq button.e{background:#ffb3ba}
+.ceq.done button{opacity:.45}.ceq.done button.pick{opacity:1;outline:3px solid #1d2433}
+.ceq small{grid-column:1/-1;font-weight:700}
+.bag2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:16px}
+.bag2 button{font:800 16px Nunito;min-height:72px;border:3px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);cursor:pointer;padding:10px;touch-action:manipulation}
+.bag2 button.in{background:#b9f18c;color:#1d2433}.bag2 button.bad{background:#ffb3ba;color:#1d2433;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.medals{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;gap:6px;align-items:center;font:800 18px Nunito;background:#fff;color:#1d2433;border:3px solid var(--line);border-radius:999px;padding:8px 14px;min-height:48px;box-shadow:4px 4px 0 var(--line);cursor:pointer}
+.medpanel{position:fixed;right:14px;bottom:72px;z-index:20;background:#fff;color:#1d2433;border:3px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:5px 5px 0 var(--line);width:min(280px,calc(100vw - 28px))}
+.medpanel ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-weight:700}
+.medpanel li{opacity:.45}.medpanel li.ok{opacity:1}
+.medpanel li::before{content:"☆ "}.medpanel li.ok::before{content:"★ ";color:#e0a800}
+.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,40px);opacity:0;z-index:30;background:#1d2433;color:#fff;font-weight:800;padding:12px 18px;border-radius:16px;transition:all .35s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){nav .logo{display:none}.calls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.call{padding:8px 10px;box-shadow:3px 3px 0 var(--line)}.call span{font-size:13px}.game2{grid-template-columns:1fr}.hero h1{font-size:34px}.hero p{font-size:17px}.call{padding:8px 14px}.call b{font-size:32px}}
+@media(max-width:600px){h2{font-size:30px}.band{padding:32px 14px}.ceq{grid-template-columns:1fr}.ceq .bs button{flex:1}.panel,.card,.num,.game,.quiz,.sim{box-shadow:4px 4px 0 var(--line)}}
+.picker{background:var(--water);border-bottom:4px solid var(--line);padding:22px max(4vw,14px) 26px;color:#fff}
+.pk-t{font-size:clamp(30px,5vw,44px);margin:0}.pk-s{margin:4px 0 16px;font-weight:700}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:#1d2433;border:4px solid var(--line);border-radius:22px;padding:14px;min-height:132px;box-shadow:5px 5px 0 var(--line);transition:transform .12s;touch-action:manipulation}
+.tile:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+.tile svg{width:44px;height:44px;flex:none;margin-bottom:4px}
+.tile b{font:800 20px/1.1 "Baloo 2",Nunito,sans-serif}.tile span{font-size:14px;font-weight:700;line-height:1.3}
+.tile .st{position:absolute;top:8px;right:10px;font-style:normal;font-size:24px;color:rgba(29,36,51,.25)}
+.tile.won .st{color:#1d2433}
+.tile.won::after{content:"Feito!";position:absolute;bottom:8px;right:10px;background:#1d2433;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px}
+.pk-more{display:inline-block;margin-top:16px;color:#fff;font-weight:800}
+@media(max-width:900px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.tile{min-height:120px;padding:12px}.tile b{font-size:18px}}
+.view[hidden]{display:none!important}
+.gbar{position:sticky;top:0;z-index:15;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--water);border-bottom:4px solid var(--line);padding:10px max(3vw,12px)}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1d2433;text-decoration:none;font-weight:800;font-size:17px;border:3px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px;min-height:48px;box-shadow:3px 3px 0 var(--line)}
+.alljg{color:#fff;font-weight:800;text-decoration:none;border:3px solid #fff;border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}
+.gpage{min-height:calc(100vh - 72px)}.gt{font-size:clamp(34px,6vw,54px)}
+.gnext{margin-top:28px}.gnext .btn{text-decoration:none;display:inline-flex;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--sun);color:#1d2433;text-decoration:none;font:800 22px "Baloo 2",Nunito,sans-serif;border:4px solid var(--line);border-radius:999px;padding:10px 24px;min-height:56px;box-shadow:5px 5px 0 var(--line)}
+nav a.t.tj{background:var(--sun)!important}
+@media(max-width:400px){.back span{font-size:15px}.alljg{font-size:14px;padding:6px 10px}}
+.fim{position:fixed;inset:0;z-index:40;background:rgba(15,20,30,.55);display:grid;place-items:center;padding:14px;overflow-y:auto}
+.fim[hidden]{display:none}
+.fimbox{position:relative;width:min(460px,100%);background:#fff;color:#1d2433;border:4px solid var(--line);border-radius:26px;padding:22px 20px 20px;box-shadow:8px 8px 0 var(--line);text-align:center;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.fimx{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;font-size:30px;cursor:pointer;color:#1d2433}
+.fimbox h2{font-size:34px;margin:0}.fimg{margin:2px 0 8px;font-weight:700;color:var(--soft)}
+.fimp{display:inline-flex;flex-direction:column;background:var(--sun);border:4px solid var(--line);border-radius:22px;padding:8px 26px;margin:4px 0 6px}
+.fimp b{font:800 54px/1 "Baloo 2",Nunito,sans-serif}.fimp span{font-weight:800}
+.fimtot{margin:6px 0 12px;font-weight:700}
+.fimrank{background:#eef7ff;border:3px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px;text-align:left}
+.fimrank label{font-weight:800;display:block;margin-bottom:8px}.fimrank small{display:block;margin-top:6px;color:var(--soft);font-weight:600}
+.fimrank .row{display:flex;gap:8px}.fimrank input{flex:1;font:700 16px Nunito;border:3px solid var(--line);border-radius:14px;padding:10px 12px;min-height:48px}
+.fimrank .btn{box-shadow:none;padding:8px 16px}
+.pos{display:flex;align-items:baseline;gap:8px}.pos b{font:800 48px/1 "Baloo 2",Nunito,sans-serif;color:var(--water)}.pos span{font-weight:800}
+.fimrank p{margin:6px 0 8px}
+.mini{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}.mini li{display:flex;justify-content:space-between;background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700}
+.fimbtns{display:grid;gap:10px}
+.fimbtns button{font:800 18px Nunito;min-height:54px;border:3px solid var(--line);border-radius:16px;cursor:pointer;color:#1d2433;box-shadow:4px 4px 0 var(--line);touch-action:manipulation}
+.fb1{background:var(--water);color:#fff!important}.fb2{background:#b9f18c}.fb3{background:var(--sun)}
+.ptsc{position:fixed;left:14px;bottom:14px;z-index:20;background:var(--sun);color:#1d2433;border:3px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;min-height:48px;display:flex;align-items:center;gap:4px;box-shadow:4px 4px 0 var(--line)}
+.ptsc b{font-size:18px}
+nav a.t.trk{background:#fff!important}
+.rkme{font-weight:800;font-size:18px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px}
+.rk{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rk li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;color:#1d2433}
+.rk li:nth-child(1){background:#ffe27a}.rk li:nth-child(2){background:#e6ecf2}.rk li:nth-child(3){background:#f6c99a}
+.rk li.me{outline:4px solid var(--water)}
+.rk .n{font:800 22px "Baloo 2",Nunito,sans-serif}.rk .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk b{font:800 22px "Baloo 2",Nunito,sans-serif}
+footer{background:#1d2433;color:#f3f1ea}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+footer h3{color:var(--sun)}footer ul{padding-left:1.1em;margin:0}footer li{margin:.3em 0}
+.refs{font-size:14px;opacity:.85}
+@media(max-width:760px){.hero .wrap,.river{grid-template-columns:1fr}.fs{grid-template-columns:1fr}}
+
+/* ---- encaixe em uma tela ---- */
+html,body{overscroll-behavior:none}
+nav .wrap{height:58px;padding:0 10px;gap:6px}
+nav a.t{min-height:38px;padding:6px 12px;font-size:14px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;background:#fff;color:#1d2433;border:3px solid var(--line);border-radius:999px;padding:4px 10px;min-height:38px;font:800 14px Nunito;cursor:pointer}
+.chip b{font-size:16px}
+.medpanel{position:fixed;top:64px;right:10px;bottom:auto}
+.toast{top:70px;bottom:auto;transform:translate(-50%,-20px)}.toast.on{transform:translate(-50%,0)}
+.picker{height:calc(100dvh - 62px);min-height:0;display:flex;flex-direction:column;padding:10px 12px 14px;border-bottom:4px solid var(--line)}
+.picker .wrap{width:100%;flex:1;min-height:0;display:flex;flex-direction:column}
+.pk-t{font-size:clamp(26px,7vw,40px);line-height:1}
+.pk-s{margin:4px 0 10px;font-size:14px}
+.pk{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
+.tile{min-height:0;padding:10px 12px;border-radius:18px;box-shadow:4px 4px 0 var(--line);justify-content:center;gap:2px;overflow:hidden}
+.tile svg{width:clamp(26px,5vh,40px);height:clamp(26px,5vh,40px);margin:0 0 2px}
+.tile b{font-size:clamp(15px,2.3vh,20px)}
+.tile span{font-size:13px}
+.tile .st{top:6px;right:8px;font-size:18px}
+@media(max-height:760px),(max-width:420px){.tile span{display:none}}
+@media(min-width:900px){.pk{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.tile span{display:block}}
+.gv{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.gv[hidden]{display:none!important}
+.gbar{position:relative;flex:none;height:58px;padding:0 10px;gap:8px}
+.back{min-height:42px;padding:4px 12px 4px 6px;font-size:15px;box-shadow:2px 2px 0 var(--line);flex:none}
+.gbt{flex:1;min-width:0;margin:0;color:#fff;font:800 clamp(17px,4.5vw,24px)/1.1 "Baloo 2",Nunito,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow:auto}
+.gi{flex:none;margin:0 auto;width:100%;max-width:980px;font-size:15px;font-weight:700;line-height:1.3;color:#1d2433}
+.gbody{flex:1;min-height:0;width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.gbody>*{margin-top:0!important}
+/* morro */
+.gb-jogo-morro .lab{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+.gb-jogo-morro .scene{aspect-ratio:auto;height:100%;min-height:150px;border-radius:20px;box-shadow:4px 4px 0 var(--line)}
+.gb-jogo-morro .ctrl{padding:10px;box-shadow:4px 4px 0 var(--line)}
+.gb-jogo-morro .pill{min-height:46px;font-size:15px}
+.gb-jogo-morro .fsbox{margin-top:8px}.gb-jogo-morro .fsbox b{font-size:22px}
+.gb-jogo-morro .hint{font-size:14px;margin-top:6px;line-height:1.3}
+@media(min-width:760px){.gb-jogo-morro .lab{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.gb-jogo-morro .ctrl{align-self:center}.gb-jogo-morro .btns{grid-template-columns:1fr}}
+/* sinais */
+.gb-jogo-sinais .spot{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#bfe6ff}
+.gb-jogo-sinais .spot svg{width:100%;height:100%;max-height:100%}
+.gb-jogo-sinais .found{flex:none;display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.gb-jogo-sinais .found li{padding:4px 10px;font-size:13px;border-width:2px;border-radius:999px}
+.gb-jogo-sinais .fb{margin:0;min-height:0;font-size:15px}
+/* rio */
+.gb-jogo-rio .tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+.gb-jogo-rio .tabs button{min-height:44px;padding:4px;font-size:13px;border-radius:14px}
+.gb-jogo-rio .river{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:1fr;gap:8px}
+.gb-jogo-rio .river .fig{aspect-ratio:auto;height:100%;min-height:140px;box-shadow:4px 4px 0 var(--line)}
+.gb-jogo-rio .river .panel{padding:10px 14px;box-shadow:4px 4px 0 var(--line)}
+.gb-jogo-rio .big{font-size:22px;margin:0}
+@media(min-width:760px){.gb-jogo-rio .river{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}}
+/* certo ou errado */
+.ce1{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;background:#fff;border:4px solid var(--line);border-radius:22px;padding:16px;box-shadow:4px 4px 0 var(--line);color:#1d2433}
+.ceprog{display:flex;justify-content:space-between;font-weight:800;color:var(--soft);font-size:14px}
+.ceq1{margin:0;font:800 clamp(20px,5.5vw,30px)/1.2 "Baloo 2",Nunito,sans-serif;max-width:none}
+.cebtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cebtn button{min-height:64px;font:800 20px Nunito;border:3px solid var(--line);border-radius:18px;cursor:pointer;color:#1d2433;box-shadow:4px 4px 0 var(--line);touch-action:manipulation;transition:transform .12s ease-out}
+.cebtn button:active{transform:translateY(3px)}
+.cebtn .c{background:#b9f18c}.cebtn .e{background:#ffb3ba}
+.cebtn button:disabled{opacity:.5;cursor:default}.cebtn button.pick{opacity:1;outline:4px solid #1d2433}
+.cefb{margin:0;min-height:3.9em;font-weight:700;font-size:16px;line-height:1.3}.cefb.ok{color:#1f7a35}.cefb.no{color:#b3261e}
+#ceN{align-self:stretch}
+/* mochila */
+.bagtop{flex:none}.bagtop p{margin:0 0 6px;font-weight:800}.bagtop .meter{margin:0}
+.gb-jogo-mochila .bag2{flex:1;min-height:0;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px}
+.gb-jogo-mochila .bag2 button{min-height:0;height:100%;font-size:clamp(13px,3.6vw,16px);padding:6px;border-radius:14px;line-height:1.15}
+@media(min-width:760px){.gb-jogo-mochila .bag2{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}}
+/* chuva */
+.gb-jogo-chuva .sim{flex:1;min-height:0;margin:0;padding:14px;box-shadow:4px 4px 0 var(--line);grid-template-columns:minmax(0,1fr) 90px;align-items:center}
+.gb-jogo-chuva .tube{height:min(260px,100%);min-height:120px}
+.gb-jogo-chuva .mm{font-size:clamp(36px,9vw,56px)}
+/* quiz */
+.gb-jogo-quiz .quiz{flex:1;min-height:0;max-width:none;display:flex;flex-direction:column;justify-content:center;padding:14px;box-shadow:4px 4px 0 var(--line)}
+.gb-jogo-quiz .big{font-size:clamp(19px,5vw,26px);line-height:1.2}
+.gb-jogo-quiz .opts{margin:10px 0;gap:8px}.gb-jogo-quiz .opts button{min-height:48px;padding:8px 12px;font-size:16px}
+.gb-jogo-quiz .fb{min-height:2.6em;font-size:15px}
+/* mais jogos */
+.gb-jogo-mais .games{flex:1;min-height:0;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gb-jogo-mais .game{padding:12px;box-shadow:4px 4px 0 var(--line);gap:4px}.gb-jogo-mais .game p{font-size:14px;line-height:1.3}.gb-jogo-mais .game h3{font-size:19px}
+/* ranking */
+.gb-ranking .rk{overflow:auto}
+@media(max-width:600px){.gb-jogo-chuva .sim{grid-template-columns:minmax(0,1fr) 70px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-height:640px){.gb-jogo-chuva .sim p[style*="13px"]{display:none}.gb-jogo-chuva .mm{font-size:34px}.gb-jogo-chuva .sim{padding:10px;gap:10px}.gb-jogo-chuva #riskd{font-size:14px;line-height:1.3}.gb-jogo-chuva .tube{min-height:90px}.gb-jogo-chuva .sim input[type=range]{height:36px}
+.gb-jogo-mais .game p{display:none}.gb-jogo-mais .game{padding:10px}.gb-jogo-mais .game .go{padding:4px 12px}.gi{font-size:14px}}
+@media(max-height:500px){.gb-jogo-mais .game small{display:none}.gb-jogo-chuva #cm{display:none}}
+
+nav .wrap.navx{overflow:visible;gap:8px}
+.rkbar{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#fff;color:#1d2433;text-decoration:none;border:3px solid var(--line);border-radius:999px;padding:4px 8px 4px 10px;min-height:40px;font-weight:800;font-size:14px}
+.rkl{flex:none;font-weight:800}
+.rkt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#4a5568;font-size:13px}
+.rkgo{flex:none;font-size:22px;line-height:1;color:#1d2433}
+.gv{height:var(--appH,100dvh)}
+.picker{height:calc(var(--appH,100dvh) - 62px)}
+body{background:#2a6fdb}
+
+html.h760 .tile span{display:none}
+html.h640 .gb-jogo-chuva .sim p[style*="13px"]{display:none}html.h640 .gb-jogo-chuva .mm{font-size:34px}html.h640 .gb-jogo-chuva .sim{padding:10px;gap:10px}html.h640 .gb-jogo-chuva #riskd{font-size:14px;line-height:1.3}html.h640 .gb-jogo-chuva .tube{min-height:90px}
+html.h640 .gb-jogo-mais .game p{display:none}html.h640 .gb-jogo-mais .game{padding:10px}html.h640 .gi{font-size:14px}
+html.h500 .gb-jogo-mais .game small{display:none}html.h500 .gb-jogo-chuva #cm{display:none}
+html.h500 .gb-jogo-quiz .opts button{min-height:40px;padding:6px 10px;font-size:15px}html.h500 .gb-jogo-quiz .big{font-size:18px}html.h500 .gb-jogo-quiz .qtop{margin-bottom:2px}html.h500 .gb-jogo-quiz .fb{min-height:2.4em;font-size:14px}html.h500 .gb-jogo-quiz .quiz{padding:10px}html.h500 .gi{display:none}
+html.h500 .pk-s{display:none}html.h500 .tile svg{width:24px;height:24px}html.h500 .tile b{font-size:14px}html.h500 .pk{gap:7px}
+html.h640 .gb-jogo-quiz .opts button{min-height:44px}
+html.h500 .gb-jogo-quiz .opts{margin:6px 0;gap:6px}html.h500 .gpage{padding:8px 10px}
+.rkbox{text-align:left;max-height:calc(var(--appH,100dvh) - 28px);display:flex;flex-direction:column}
+.rkbox h2,.rkbox .fimg{text-align:center}
+.rkbox .rkme{font-size:15px;padding:10px 12px;margin:6px 0 0}
+.rkbox .rk{flex:1;min-height:0;overflow:auto;margin-top:10px}
+.rkbox .rk li{padding:8px 12px}
+.rk li.msg{display:block;text-align:center;background:#fff!important;font-weight:700}
+
+.gplay{position:relative}
+.hud{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 10px;color:#1d2433;font-weight:800}
+.tbar{flex:1;height:14px;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:#eef2f6}.tbar i{display:block;height:100%;width:100%;background:#3aa655;transition:width .1s linear}
+.tsec{min-width:38px;text-align:right;font:800 20px "Baloo 2",Nunito,sans-serif}
+.lives{color:#cfd6de;font-size:20px;letter-spacing:1px}.lives span{color:#e63946}
+.prog{background:var(--sun);border:2px solid var(--line);border-radius:999px;padding:0 8px;font-size:15px}
+.arena{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;border-radius:18px}
+.arena.fl-ok{animation:flok .35s ease-out}.arena.fl-no{animation:flno .4s ease-out}
+@keyframes flok{0%{box-shadow:0 0 0 0 rgba(58,166,85,.7)}100%{box-shadow:0 0 0 14px rgba(58,166,85,0)}}
+@keyframes flno{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.ready{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:rgba(255,255,255,.96);border:4px solid var(--line);border-radius:22px;padding:18px;color:#1d2433}
+.ready[hidden]{display:none}
+.ready h2{margin:0;font-size:clamp(26px,7vw,40px)}.ready p{margin:0;font-weight:700;max-width:420px}
+.ready ul{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px;font-size:15px}
+.gobtn{font:800 24px "Baloo 2",Nunito,sans-serif;background:var(--sun);color:#1d2433;border:4px solid var(--line);border-radius:999px;padding:10px 34px;min-height:58px;box-shadow:5px 5px 0 var(--line);cursor:pointer;touch-action:manipulation;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.gobtn:active{transform:translateY(3px);box-shadow:2px 2px 0 var(--line)}
+.mzsvg{width:100%;height:100%;border:4px solid var(--line);border-radius:18px;background:#9fb2c6;touch-action:manipulation}
+.hz{cursor:pointer}.hz.pop{animation:hzin .25s ease-out}
+@keyframes hzin{from{opacity:0;transform-box:fill-box}to{opacity:1}}
+.gridg{flex:1;min-height:0;display:grid;gap:8px}
+.g33{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.g34{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+@media(min-width:760px){.g34{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}}
+.gridg button{min-height:0;font:800 clamp(13px,3.6vw,17px)/1.15 Nunito;border:3px solid var(--line);border-radius:16px;background:#fff;color:#1d2433;padding:6px;cursor:pointer;box-shadow:3px 3px 0 var(--line);touch-action:manipulation}
+.gridg button:active{transform:translateY(2px)}
+.gridg button.ok{background:#b9f18c}.gridg button.no{background:#ffb3ba}
+.qw{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;background:#fff;border:4px solid var(--line);border-radius:20px;padding:12px;box-shadow:4px 4px 0 var(--line);color:#1d2433}
+.qfig{flex:1;min-height:90px;display:flex;align-items:center;justify-content:center;border-radius:14px;overflow:hidden;background:#eaf5ff}
+.qfig svg{width:100%;height:100%}
+.qt{margin:0;font:800 clamp(17px,4.6vw,24px)/1.25 Nunito;max-width:none}
+.qt.big{flex:1;display:flex;align-items:center;font-size:clamp(22px,6vw,34px);font-family:"Baloo 2",Nunito,sans-serif}
+.opts3{display:grid;gap:8px}.opts3.n3{grid-template-columns:1fr}.opts3.n2{grid-template-columns:1fr 1fr}
+.opts3 button{min-height:52px;font:800 18px Nunito;border:3px solid var(--line);border-radius:16px;background:#cfe6ff;color:#1d2433;cursor:pointer;box-shadow:3px 3px 0 var(--line);touch-action:manipulation}
+.opts3.n2 button{min-height:76px;font-size:22px}.opts3 button.bc{background:#b9f18c}.opts3 button.be{background:#ffb3ba}
+.opts3 button.ok{background:#3aa655;color:#fff}.opts3 button.no{background:#e63946;color:#fff}
+@media(min-width:640px){.opts3.n3{grid-template-columns:repeat(3,1fr)}}
+.qside .qfig{background:#fff}
+.tubo2{position:relative;width:70px;height:100%;max-height:220px;min-height:90px;border:4px solid var(--line);border-top:0;border-radius:0 0 16px 16px;background:#eef7ff;overflow:hidden}
+.tubo2 .tw{position:absolute;left:0;right:0;bottom:0;background:#2a6fdb}
+.tubo2 span{position:absolute;left:4px;font-size:11px;font-weight:800;color:#1d2433}.tubo2 .tz{bottom:2px}.tubo2 .tm{top:2px}
+.fimm{margin:0 0 8px;font-weight:700}
+.fimbox.lost .fimp{background:#ffb3ba}
+html.h640 .ready ul{display:none}html.h640 .qt.big{font-size:22px}html.h640 .opts3.n2 button{min-height:60px}
+html.h500 .opts3 button{min-height:44px;font-size:16px}html.h500 .gobtn{min-height:48px;font-size:20px}
+.toast{top:auto!important;bottom:20px!important;transform:translate(-50%,20px)!important}.toast.on{transform:translate(-50%,0)!important}
+.rmini{display:none;font-size:14px;color:#4a5568}html.h640 .rmini{display:block}
+.fim{height:var(--appH,100dvh);bottom:auto;padding:10px;overflow:hidden}
+.fimbox{max-height:calc(var(--appH,100dvh) - 20px);display:flex;flex-direction:column;padding:16px 16px 14px;overflow:hidden}
+.fimbox>*{flex-shrink:0}.fimbox h2{font-size:30px;line-height:1.1;padding:0 34px}
+.fimbox .fimp{align-self:center}.fimrank{flex-shrink:1;min-height:0;overflow-y:auto;padding:10px 12px;margin-bottom:10px}
+.fimbtns{gap:8px}.fimbtns button{min-height:48px;font-size:17px;box-shadow:3px 3px 0 var(--line)}
+.fimbox.rk .fimp{flex-direction:row;align-items:baseline;gap:6px;padding:2px 16px;border-width:3px}.fimbox.rk .fimp b{font-size:30px}
+.fimbox.rk .fimm,.fimbox.rk #bCol{display:none}.fimbox.rk .fimtot{margin:4px 0 8px}
+.fimrank label{margin-bottom:6px}.fimrank small{margin-top:4px}
+.fimbox.tight .fimg,.fimbox.tight .fimrank small{display:none}.fimbox.tight h2{font-size:26px}.fimbox.tight .fimp b{font-size:38px}.fimbox.tight .fimbtns button{min-height:44px;font-size:16px}
+.fimrank:has(form){flex-shrink:0;overflow:visible}.fimbox.rk.tight .fimtot{display:none}.fimbox.rk.tight2 .fimp{display:none}.fimbox.tight2 .fimm{display:none}.fimbox.tight2 .fimtot{font-size:14px;margin:2px 0 6px}.fimbox.tight2 .fimrank label{font-size:14px}
+.splash{position:fixed;inset:0 0 auto 0;height:var(--appH,100dvh);z-index:45;display:grid;place-items:center;padding:16px;background:rgba(15,20,30,.45);cursor:pointer}
+.splash[hidden]{display:none}
+.spbox{text-align:center;background:var(--sun);border:5px solid var(--line);border-radius:30px;padding:22px 30px 20px;box-shadow:8px 8px 0 var(--line);animation:spIn .5s cubic-bezier(.2,1.6,.4,1) both;max-width:92%}
+.splash.lost .spbox{background:#ffb3ba}
+.spbox small{display:block;font:800 18px Nunito,sans-serif;color:#1d2433}
+.spbox b{display:block;font:800 clamp(30px,8vw,46px)/1.05 "Baloo 2",Nunito,sans-serif;color:#1d2433;margin:4px 0 6px}
+.spp{font:800 22px Nunito,sans-serif;color:#1d2433}.spp span{font:800 clamp(52px,15vw,84px)/1 "Baloo 2",Nunito,sans-serif;display:inline-block;vertical-align:middle;margin-right:6px}
+.splash.out .spbox{animation:spOut .3s ease forwards}
+@keyframes spIn{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spOut{to{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.spbox,.splash.out .spbox{animation:none}}
+.live{display:inline-flex;align-items:center;gap:5px;background:#e8344e;color:#fff;font:800 12px Nunito,sans-serif;border-radius:999px;padding:2px 9px;margin-right:4px;vertical-align:middle}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.rkbtns[hidden]{display:none!important}.rkbtns{margin-top:10px;flex-shrink:0}.rkbtns button{min-height:48px}
+.trocar{flex-shrink:0;margin-top:8px;background:none;border:0;font:700 14px Nunito,sans-serif;color:#2f6fd6;text-decoration:underline;cursor:pointer;padding:6px}
+.rk .nm small{display:inline-block;margin-left:6px;font:800 11px Nunito,sans-serif;background:#3aa655;color:#fff;border-radius:999px;padding:1px 7px;vertical-align:middle}
+.rk li.novo{animation:pop .5s ease}
+.nomec{z-index:60;background:rgba(15,20,30,.6)}
+.nomebox h2{font-size:34px}.nomebox .fimg{margin:4px 0 14px}
+.nrow{display:flex;gap:8px}.nrow input{flex:1;min-width:0;font:700 17px Nunito,sans-serif;border:3px solid var(--line);border-radius:14px;padding:10px 12px;min-height:52px;color:#1d2433;background:#fff}
+.nrow .btn{box-shadow:none;padding:8px 16px;min-height:52px;font-size:17px}
+.nsm{display:block;margin-top:8px;color:var(--soft);font-weight:600}
+@media (prefers-reduced-motion:reduce){.live i,.rk li.novo{animation:none}}
+</style>
+</head>
+<body>
+<div class="medpanel" id="medPanel" hidden><b>Medalhas: <span class="medN">0/7</span></b><ul id="medList"></ul></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="fim" id="rkCard" hidden><div class="fimbox rkbox" role="dialog" aria-modal="true" aria-labelledby="rkT">
+<button class="fimx" id="rkX" aria-label="Fechar">×</button>
+<h2 id="rkT">Ranking</h2>
+<p class="fimg"><span class="live"><i></i>AO VIVO</span> Soma da melhor pontuação em cada jogo</p>
+<p class="rkme" id="rkMe"></p>
+<ol class="rk" id="rkList"></ol>
+<div class="fimbtns rkbtns" id="rkBtns" hidden><button class="fb2" id="rkDeNovo">Jogar de novo</button><button class="fb3" id="rkOutro">Jogar outro jogo</button></div>
+<button class="trocar" id="rkTroca" type="button">Não é você? Trocar nome</button>
+</div></div>
+<div class="fim nomec" id="nomeCard" hidden><div class="fimbox nomebox" role="dialog" aria-modal="true" aria-labelledby="nomeT">
+<h2 id="nomeT">Bem-vindo!</h2>
+<p class="fimg">Escreva seu nome para jogar e entrar no ranking</p>
+<form id="fNome0" class="nrow"><input id="iNome0" maxlength="20" autocomplete="nickname" placeholder="Ex.: Malu do 6º A" required aria-label="Seu nome ou apelido"><button class="btn" type="submit">Confirmar</button></form>
+<small class="nsm">Use um apelido. Não precisa do sobrenome.</small>
+</div></div>
+<div class="splash" id="splash" hidden aria-live="assertive"><div class="spbox"><small id="spS"></small><b id="spT"></b><div class="spp"><span id="spP">0</span>pontos</div></div></div>
+<div class="fim" id="fim" hidden><div class="fimbox" id="fimBox" role="dialog" aria-modal="true" aria-labelledby="fimT">
+<button class="fimx" id="fimX" aria-label="Fechar">×</button>
+<h2 id="fimT">Fim de jogo!</h2>
+<p class="fimg" id="fimG"></p><p class="fimm" id="fimM"></p>
+<div class="fimp"><b id="fimP">0</b><span>pontos</span></div>
+<p class="fimtot">Total em todos os jogos: <b id="fimTot">0</b> de 14.000</p>
+<div class="fimrank" id="fimRank" hidden></div>
+<div class="fimbtns"><button class="fb1" id="bCol">Veja sua colocação</button><button class="fb2" id="bDeNovo">Jogar de novo</button><button class="fb3" id="bOutro">Jogar outro jogo</button></div>
+</div></div>
+
+<div class="view" id="v-home">
+<nav><div class="wrap navx">
+<button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button>
+<a class="rkbar" href="#ranking" data-go="ranking"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0Z M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="rkl">Ranking</span><span class="rkt" id="rkTicker">toque para ver todo mundo</span><span class="rkgo" aria-hidden="true">›</span></a>
+</div></nav>
+<section class="picker" id="jogos"><div class="wrap"><h2 class="pk-t">Escolha um jogo!</h2><p class="pk-s">30 segundos por jogo: ganhe rápido e suba no ranking!</p><div class="pk"><a class="tile" href="#jogo-morro" data-go="jogo-morro" style="background:#f2742b" data-m="morro"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 30 18 12l17 18Z" fill="#fff" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><path d="M12 6l-2 4M18 4l-2 4M24 6l-2 4" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/></svg><b>Salve o morro</b><span>Toque nos perigos do morro</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-sinais" data-go="jogo-sinais" style="background:#ffc93c" data-m="sinais"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M23 23l9 9" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/></svg><b>Caça aos perigos</b><span>Só os sinais de perigo</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-rio" data-go="jogo-rio" style="background:#4fb3e8" data-m="rio"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 24c5-4 9 4 14 0s9 4 15 0v10H3Z" fill="#2a6fdb" stroke="#1d2433" stroke-width="3"/><path d="M3 16c5-4 9 4 14 0s9 4 15 0" fill="none" stroke="#1d2433" stroke-width="3"/></svg><b>Que água é essa?</b><span>Enchente, inundação ou alagamento?</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-certo" data-go="jogo-certo" style="background:#b9f18c" data-m="ce"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 18l6 6 10-12" fill="none" stroke="#1d2433" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 14l8 8M32 14l-8 8" stroke="#e63946" stroke-width="4" stroke-linecap="round"/></svg><b>Certo ou errado</b><span>Responda rápido!</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-mochila" data-go="jogo-mochila" style="background:#ff6fa1" data-m="mochila"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="10" width="20" height="22" rx="5" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M13 10V7a5 5 0 0 1 10 0v3M12 20h12" fill="none" stroke="#1d2433" stroke-width="3"/></svg><b>Mochila relâmpago</b><span>Só o que salva vidas</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-chuva" data-go="jogo-chuva" style="background:#cfe6ff" data-m="chuva"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="11" y="4" width="14" height="28" rx="3" fill="#fff" stroke="#1d2433" stroke-width="3"/><rect x="13" y="18" width="10" height="12" fill="#2a6fdb"/></svg><b>Leia o pluviômetro</b><span>Quantos mm choveu?</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-quiz" data-go="jogo-quiz" style="background:#d9c2ff" data-m="quiz"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M14 14a4 4 0 1 1 6 3.5c-1.5 1-2 2-2 3.5M18 25v1" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/></svg><b>Quiz relâmpago</b><span>6 perguntas, 30 segundos</span><i class="st" aria-hidden="true">★</i></a><a class="tile" href="#jogo-mais" data-go="jogo-mais" style="background:#fff" data-m=""><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="10" width="26" height="16" rx="8" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M11 18h6M14 15v6" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="16" r="1.8" fill="#1d2433"/><circle cx="27" cy="20" r="1.8" fill="#1d2433"/></svg><b>Mais jogos</b><span>Memória, tabuleiro e Alerta Máximo</span></a></div></div></section>
+<header class="hero band" id="inicio"><div class="wrap">
+<div>
+<span class="kick">E aí, explorador do conhecimento?</span>
+<h1>Deslizamentos e inundações: prevenir é proteger</h1>
+<p>A água e a terra criam paisagens lindas, mas também têm uma força enorme. Aqui você entende por que esses desastres acontecem, aprende a reconhecer os sinais de perigo e descobre o que fazer para proteger quem você ama.</p>
+<p><b>Quanto mais a gente sabe, mais seguro a gente fica!</b></p>
+<div class="calls">
+<div class="call"><b>199</b><span>Defesa Civil</span></div>
+<div class="call y"><b>193</b><span>Bombeiros</span></div>
+<div class="call g"><b>192</b><span>SAMU</span></div>
+</div>
+</div>
+<div class="scene" aria-label="Desenho de um morro com casas e um rio debaixo de chuva">
+<svg viewBox="0 0 600 500" role="img">
+<defs><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient>
+<g id="h2"><rect x="-22" y="-26" width="44" height="34" rx="3" fill="#fff" stroke="#1d2433" stroke-width="4"/><path d="M-30-24 0-48 30-24Z" fill="#e63946" stroke="#1d2433" stroke-width="4" stroke-linejoin="round"/><rect x="-7" y="-12" width="14" height="20" fill="#2a6fdb" stroke="#1d2433" stroke-width="3"/></g>
+<g id="tr2"><rect x="-4" y="-6" width="8" height="22" fill="#7a4a2a" stroke="#1d2433" stroke-width="3"/><circle r="20" cy="-18" fill="#3aa655" stroke="#1d2433" stroke-width="4"/></g>
+<line id="dr2" x1="0" y1="0" x2="-6" y2="18" stroke="#2a6fdb" stroke-width="4" stroke-linecap="round"/></defs>
+<rect width="600" height="500" fill="url(#sk2)"/>
+<g fill="#fff" stroke="#1d2433" stroke-width="5"><path d="M110 120a44 44 0 0 1 80-30 52 52 0 0 1 96 18 36 36 0 0 1 8 70H118a30 30 0 0 1-8-58Z" fill="#9fb2c6"/><path d="M360 80a38 38 0 0 1 70-24 46 46 0 0 1 84 16 32 32 0 0 1 6 62H368a28 28 0 0 1-8-54Z"/></g>
+<g><use href="#dr2" x="150" y="190" class="drop"/><use href="#dr2" x="190" y="200" class="drop" style="animation-delay:.3s"/><use href="#dr2" x="230" y="185" class="drop" style="animation-delay:.6s"/><use href="#dr2" x="270" y="198" class="drop" style="animation-delay:.15s"/><use href="#dr2" x="130" y="205" class="drop" style="animation-delay:.8s"/><use href="#dr2" x="210" y="215" class="drop" style="animation-delay:.45s"/></g>
+<path d="M0 500V300C80 250 150 190 230 210s120 120 200 150 120 40 170 40v100Z" fill="#c97b3d" stroke="#1d2433" stroke-width="5"/>
+<path d="M150 228c20 10 30 30 26 52-6 28-30 40-40 66" fill="none" stroke="#1d2433" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="M0 500V340c60-10 120-40 170-30s70 60 130 90 160 40 300 40v60Z" fill="#8b5a2b" stroke="#1d2433" stroke-width="5"/>
+<use href="#tr2" x="70" y="285"/><use href="#tr2" x="300" y="265"/><use href="#tr2" x="520" y="330"/>
+<use href="#h2" x="190" y="262"/><use href="#h2" x="250" y="300"/><use href="#h2" x="420" y="372"/>
+<path d="M0 470c100-14 200 10 300 0s200-18 300-6v36H0Z" fill="#2a6fdb" stroke="#1d2433" stroke-width="5"/>
+</svg></div>
+</div></header>
+<section class="band b-earth" id="deslizamentos"><div class="wrap">
+<span class="tag" style="background:var(--earth)">Deslizamentos</span>
+<h2>Você sabe o que é um deslizamento de terra?</h2>
+<p class="intro">Quando chove forte por muito tempo, o solo fica igual a uma <b>esponja encharcada</b>: mais pesado e mais mole. A água também funciona como um <b>lubrificante</b> entre as camadas de terra. Quando o peso passa do que o solo aguenta segurar, uma parte do morro se solta e escorrega. Os engenheiros chamam isso de <b>movimento de massa</b>.</p>
+<h3>Por que acontece?</h3>
+<div class="grid">
+<div class="card"><div class="ic" style="background:var(--sky)"><svg viewBox="0 0 40 40" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"><path d="M10 22a8 8 0 0 1 4-15 10 10 0 0 1 19 4 6 6 0 0 1-2 11Z" fill="#fff"/><path d="M14 28l-2 6M21 28l-2 6M28 28l-2 6"/></svg></div><h3>Chuva forte</h3><p>É a principal causa. O solo encharcado fica pesado e fraco.</p></div>
+<div class="card"><div class="ic" style="background:var(--earth)"><svg viewBox="0 0 40 40" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linejoin="round"><path d="M4 34 30 8l6 26Z" fill="#fff"/></svg></div><h3>Morro inclinado</h3><p>Quanto mais inclinado, mais fácil a terra escorregar.</p></div>
+<div class="card"><div class="ic" style="background:#b9f18c"><svg viewBox="0 0 40 40" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round"><circle cx="20" cy="14" r="9" fill="#3aa655"/><path d="M20 23v12M20 35l-7 3M20 35l7 3"/></svg></div><h3>Falta de árvores</h3><p>As raízes são como abraços que seguram o solo.</p></div>
+<div class="card"><div class="ic" style="background:var(--sun)"><svg viewBox="0 0 40 40" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linejoin="round"><path d="M8 18 20 8l12 10v16H8Z" fill="#fff"/><path d="M4 36h32"/></svg></div><h3>Casas no lugar errado</h3><p>Cortes no barranco e construções sem planejamento deixam o solo instável.</p></div>
+<div class="card"><div class="ic" style="background:var(--pink)"><svg viewBox="0 0 40 40" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linejoin="round"><path d="M10 12h20l-2 24H12Z" fill="#fff"/><path d="M7 12h26M16 7h8"/></svg></div><h3>Lixo e esgoto no morro</h3><p>Acumulam água e pesam sobre o terreno, mesmo sem chuva.</p></div>
+</div>
+<div class="two">
+<div class="panel p-yel"><h3>Sinais para ficar atento</h3><ul>
+<li><b>Rachaduras</b> novas nas paredes, muros ou no chão.</li>
+<li><b>Portas e janelas emperrando</b> de repente.</li>
+<li><b>Muros “barrigudos”</b>, estufados.</li>
+<li><b>Postes, árvores e cercas inclinados.</b></li>
+<li><b>Água barrenta</b> saindo do morro ou barulhos estranhos na encosta.</li></ul></div>
+<div class="panel p-red"><h3>Viu algum sinal? Faça isto</h3><ol>
+<li><b>Saia de perto</b> imediatamente e vá para um lugar seguro.</li>
+<li><b>Ligue 199</b> (Defesa Civil) ou <b>193</b> (Bombeiros).</li>
+<li><b>Avise os vizinhos</b>.</li>
+<li><b>Não volte</b> até a Defesa Civil liberar.</li></ol></div>
+
+</div>
+<div class="two">
+<div class="panel p-blu"><h3>Tipos de movimento de massa</h3><ul>
+<li><b>Rastejo:</b> bem lento. Deixa árvores tortas e postes inclinados.</li>
+<li><b>Escorregamento:</b> rápido. Uma parte do morro desliza de uma vez.</li>
+<li><b>Queda de blocos:</b> pedras que se soltam de paredões.</li>
+<li><b>Corrida de lama:</b> um “rio” de água, terra, pedras e troncos. É o mais perigoso.</li></ul></div>
+<div class="panel p-grn"><h3>Um pouco de engenharia: o Fator de Segurança</h3><p style="margin:0">Os engenheiros dividem a força que <b>segura</b> a terra pela força que <b>puxa</b> a terra para baixo. A chuva diminui esse número.</p>
+<div class="fs"><div style="background:#ffb3ba"><b>FS &lt; 1</b>vai romper</div><div style="background:#fff0a8"><b>FS = 1</b>no limite</div><div style="background:#b9f18c"><b>FS &gt; 1</b>estável</div></div></div>
+</div>
+</div></section>
+<section class="band b-water" id="inundacoes"><div class="wrap">
+<span class="tag" style="background:var(--sky)">Inundações</span>
+<h2>Enchente, inundação e alagamento são a mesma coisa?</h2>
+<p class="intro">Não! Cada uma é uma situação diferente.</p>
+<div class="grid">
+<div class="card"><h3>Situação normal</h3><p>O rio corre dentro do seu canal, abaixo das margens.</p></div>
+<div class="card" style="background:#cfe6ff"><h3>Enchente</h3><p>Com a chuva, o rio sobe até o limite do canal, mas <b>não transborda</b>.</p></div>
+<div class="card" style="background:#ffd0d4"><h3>Inundação</h3><p>A água <b>transborda</b> e invade as margens e as casas próximas.</p></div>
+<div class="card" style="background:#fff0a8"><h3>Alagamento</h3><p>A chuva <b>se acumula nas ruas</b> porque os bueiros não dão conta.</p></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Por que acontece?</h3><p>Chuva demais, rios que transbordam, <b>lixo entupindo bueiros</b> e cidades com muito asfalto e pouca área verde, onde a água não consegue entrar no solo.</p></div>
+<div class="card"><h3>Quais os perigos?</h3><p>A correnteza arrasta pessoas e carros. A água suja transmite <b>leptospirose</b>. Casas ficam destruídas e a luz e a água podem ser cortadas.</p></div>
+<div class="card"><h3>Depois do susto</h3><p>É normal sentir medo. Converse com um adulto de confiança: pais, professores ou a Defesa Civil.</p></div>
+</div>
+<div class="two">
+<div class="panel p-yel"><h3>Antes da água chegar</h3><ul><li>Fique de olho nos <b>alertas</b> da TV, rádio e celular.</li><li>Monte a <b>mochila de emergência</b> com um adulto.</li><li>Um adulto deve <b>desligar a energia e o gás</b>.</li><li>Leve as coisas importantes para um <b>lugar alto</b>.</li></ul></div>
+<div class="panel p-red"><h3>Durante a inundação</h3><ul><li><b>Nunca ande na água</b>, mesmo que pareça rasa.</li><li><b>Não use carro ou moto</b>: a água arrasta.</li><li><b>Fique longe de postes e fios.</b></li><li>Suba para um lugar seguro e <b>siga a Defesa Civil</b>.</li></ul></div>
+</div>
+</div></section>
+<section class="band b-sun" id="mochila"><div class="wrap">
+<span class="tag" style="background:var(--sun)">Mochila de emergência</span>
+<h2>O que vai na mochila de emergência?</h2>
+<p class="intro">Se houver alerta de chuva forte, monte a mochila com a ajuda de um adulto.</p>
+<div class="grid">
+<div class="card"><h3>Documentos</h3><p>Guardados em saco plástico para não molhar.</p></div>
+<div class="card"><h3>Remédios</h3><p>Os que alguém da família usa todo dia.</p></div>
+<div class="card"><h3>Rádio e lanterna</h3><p>Com pilhas extras, porque a luz pode acabar.</p></div>
+<div class="card"><h3>Água e comida</h3><p>Água potável e alimentos que não estragam.</p></div>
+<div class="card"><h3>Roupas secas</h3><p>E um agasalho.</p></div>
+<div class="card"><h3>Celular carregado</h3><p>Com carregador ou bateria extra.</p></div>
+</div>
+</div></section>
+<section class="band b-pink" id="sahy"><div class="wrap">
+<span class="tag" style="background:var(--pink)">Caso real</span>
+<h2>O que aconteceu na Vila do Sahy?</h2>
+<p class="intro">Na madrugada de 18 para 19 de fevereiro de 2023, em pleno Carnaval, o Litoral Norte de São Paulo recebeu a <b>maior chuva já registrada no Brasil em 24 horas</b>. A Vila do Sahy, em São Sebastião, um bairro construído ao pé da Serra do Mar, foi o lugar mais atingido.</p>
+<div class="nums">
+<div class="num"><b>682 mm</b><span>de chuva em Bertioga em 24 h (626 mm em São Sebastião)</span></div>
+<div class="num"><b>64</b><span>mortes em São Sebastião, a maioria na Vila do Sahy</span></div>
+<div class="num"><b>600</b><span>pontos de deslizamento na cidade</span></div>
+<div class="num"><b>2 mil+</b><span>pessoas desalojadas ou desabrigadas</span></div>
+</div>
+<div class="two">
+<div class="panel p-yel"><h3>Por que foi tão grave?</h3><ul><li><b>Chuva extrema</b> em pouquíssimas horas.</li><li><b>Encostas íngremes</b> com pouca terra sobre a rocha.</li><li><b>Casas em área de risco</b>, que já tinha sido mapeada antes.</li><li>Muita gente <b>dormindo</b>, sem alerta nem rota de fuga.</li></ul></div>
+<div class="panel p-grn"><h3>O que mudou depois</h3><ul><li><b>Sirenes de alerta:</b> em janeiro de 2024 tocaram pela primeira vez e os moradores saíram com segurança.</li><li><b>Pluviômetros</b> medem a chuva no bairro.</li><li>As encostas receberam <b>replantio de Mata Atlântica</b>.</li><li>Famílias começaram a ir para <b>moradias seguras</b>.</li></ul></div>
+</div>
+<div class="panel p-blu" style="margin-top:22px"><h3>Para conversar com a família</h3><p style="margin:0">Tem morro, barranco ou rio perto da sua casa? Vocês têm um <b>ponto de encontro</b> combinado? Cadastre o celular para receber alertas: mande o seu <b>CEP por SMS para 40199</b>.</p></div>
+</div></section>
+<section class="band b-green" id="aprenda"><div class="wrap">
+<span class="tag" style="background:#b9f18c">Cartilha e mão na massa</span>
+<h2>Aprenda com a cartilha do projeto</h2>
+<h3>A história da cartilha: Malu, Léo e Gabriel</h3>
+<p>Na história em quadrinhos da cartilha, três amigos vizinhos enfrentam uma chuva que não para: a água sobe, o morro começa a dar sinais e eles precisam agir. Eles avisam a vizinha, a Dona Sônia, vão para o ponto de encontro no alto da praça e ainda salvam um cachorrinho. A lição: avisar as pessoas e ter um lugar seguro combinado salva vidas.</p>
+<div class="chars">
+<div class="char"><div class="av" style="background:var(--pink)">M</div><div><b>Malu, 11 anos</b><br>Está no 6º ano e adora aventuras e descobrir coisas novas.</div></div>
+<div class="char"><div class="av" style="background:var(--sun)">L</div><div><b>Léo, 14 anos</b><br>O mais responsável: vive tirando a Malu das encrencas.</div></div>
+<div class="char"><div class="av" style="background:var(--sky)">G</div><div><b>Gabriel, 14 anos</b><br>Tímido, mas sempre pronto para ajudar os outros.</div></div>
+</div>
+<p style="margin-top:18px"><a class="btn" href="https://online.fliphtml5.com/nfrxs/qglf/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Ler a cartilha completa</a></p>
+<h3 style="margin-top:34px">Monte seu pluviômetro caseiro</h3>
+<p>Ele mede quanto choveu. Você vai precisar de uma garrafa PET de 2 litros lisa, tesoura (com um adulto), régua, fita adesiva larga, caneta permanente, água e pedrinhas. Passo a passo baseado no guia do Cemaden.</p>
+<ol class="steps">
+<li><b>Corte</b> a garrafa logo abaixo de onde ela começa a afinar. Guarde a parte de cima.</li>
+<li><b>Nível zero:</b> coloque pedrinhas e água até cobrir o fundo ondulado e marque com a caneta.</li>
+<li><b>Cole a régua</b> por fora, com o zero na marca.</li>
+<li><b>Funil:</b> encaixe a parte de cima de cabeça para baixo, sem a tampa.</li>
+<li><b>Instale</b> em lugar aberto e firme, longe de árvores e telhados.</li>
+<li><b>Leia todo dia:</b> cada 1 cm acima do zero são 10 mm de chuva. Anote e esvazie até o zero.</li>
+</ol>
+</div></section>
+<section class="band b-lilac" id="acoes"><div class="wrap">
+<span class="tag" style="background:#d9c2ff">Ações da disciplina</span>
+<h2>O que a turma fez em 2026</h2>
+<p class="intro">Além das aulas, a CV275 levou os estudantes para eventos, palestras e visitas, e termina com a ida a uma escola.</p>
+<ol class="tl">
+<li><time>25/09</time><div><h3>V Workshop de Desastres Geológico-Geotécnicos</h3><p>Ações e soluções para áreas de risco, na UNESP de Rio Claro.</p></div></li>
+<li><time>02/10</time><div><h3>Palestra da Maccaferri</h3><p>Eng. Lucas Marcomini falou sobre os eventos da Vila do Sahy e os desafios para prevenir acidentes.</p></div></li>
+<li><time>Out–Nov</time><div><h3>Maquetes topográficas e sites</h3><p>A turma do projeto montou maquetes a partir das curvas de nível e a turma da disciplina criou sites como este.</p></div></li>
+<li><time>27/11</time><div><h3>Visita técnica à Maccaferri</h3><p>Visita à empresa, que trabalha com soluções de contenção de encostas.</p></div></li>
+<li><time>04/12</time><div><h3>Visita à EMEF/EJA Dulce Bento do Nascimento</h3><p>Hora de levar o que aprendemos para os alunos da escola.</p></div></li>
+<li><time>2027</time><div><h3>Visita à Vila do Sahy</h3><p>Adiada para o primeiro semestre de 2027.</p></div></li>
+</ol>
+<h3 style="margin-top:34px">Palestras gravadas</h3>
+<div class="links">
+<a href="https://drive.google.com/file/d/117eJ-LxqRW3vf0xAH0PzQXgz8ty59UKo/view" target="_blank" rel="noopener">Ciência cidadã na redução de riscos de deslizamentos<small>Márcio R. M. de Andrade</small></a>
+<a href="https://drive.google.com/file/d/1Gi41o51J0fqOKSD3_5zv9EjqwUxCnyy4/view" target="_blank" rel="noopener">Mapeamento de riscos socionaturais e o planejamento urbano<small>Talita Gantus de Oliveira</small></a>
+<a href="https://drive.google.com/file/d/1JPSG8vTX6_ZWvMphsiU3LbOaLyyOF5dg/view" target="_blank" rel="noopener">Processos e riscos geológicos: breve histórico de casos<small>Marcelo Fisher Gramani</small></a>
+</div>
+<h3 style="margin-top:28px">Outras cartilhas para estudar</h3>
+<div class="links">
+<a href="https://drive.google.com/file/d/1QyoX0FwY_Q-z7JfYU1u5aJ4d-K9nHq-Q/view" target="_blank" rel="noopener">Cartilha Erosão</a>
+<a href="https://drive.google.com/file/d/1WXKs4dskLsi3qAbIvSnrnuT9L5EU_uUY/view" target="_blank" rel="noopener">Cartilha Infiltração</a>
+<a href="https://drive.google.com/file/d/1aXAK6y6rmgKwtWgUdyQuWZeVBR7nDLLD/view" target="_blank" rel="noopener">Meio Ambiente: Erosão</a>
+<a href="https://drive.google.com/file/d/1m84kpDq-TRJBu6G_3bbcYEuZAbG0qpe8/view" target="_blank" rel="noopener">Meio Ambiente: Infiltração</a>
+</div>
+</div></section>
+
+<footer class="band" id="sobre"><div class="wrap">
+<div><h3>Sobre o projeto</h3><p>Site feito para a disciplina <b>CV275 – Tópicos Especiais em Extensão</b> (FECFAU/Unicamp, 2º semestre de 2026), que leva o conhecimento sobre deslizamentos e inundações para alunos do ensino fundamental.</p><p><b>Autor:</b> Breno Marins – RA 278571 – Turma 23</p></div>
+<div><h3>Professores</h3><ul><li>Prof. Dr. Luciano Aparecido Barbosa</li><li>Prof. Dr. Fernando Feitosa Monteiro</li><li>Prof. Dr. Henrique Candido de Oliveira</li><li>Prof. Dr. Paulo José Rocha de Albuquerque</li></ul>
+<h3 style="margin-top:18px">Para saber mais</h3><ul><li><a href="https://sites.google.com/dac.unicamp.br/extensao-deslizamentos/vis%C3%A3o-geral" target="_blank" rel="noopener">Acervo do projeto (Unicamp)</a></li><li><a href="https://www.gov.br/cemaden/" target="_blank" rel="noopener">Cemaden</a></li><li><a href="https://www.defesacivil.sp.gov.br/" target="_blank" rel="noopener">Defesa Civil de SP</a></li></ul></div>
+<div class="refs"><h3>Referências</h3><ul>
+<li>GOMES, J. C. et al. Deslizamentos e Inundações: Prevenir é Proteger (cartilha). FECFAU/Unicamp, 2025.</li>
+<li>AMARAL, R.; GUTJAHR, M. R. Desastres naturais. 3. ed. IG/SMA, 2015.</li>
+<li>MONTEIRO, F. F. et al. Movimentos de massa. Notas de aula CV272/CV275, FECFAU/Unicamp.</li>
+<li>Palestras de M. R. M. Andrade, T. G. Oliveira e M. F. Gramani, FECFAU/Unicamp, 2025.</li>
+<li>CEMADEN. Guia do pluviômetro caseiro.</li>
+<li>Reportagens sobre São Sebastião (2023): Band Vale, Metrópoles, SBT News, Brasil de Fato, Semil-SP.</li></ul></div>
+</div></footer>
+</div>
+
+<div class="view gv" id="v-jogo-morro" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Salve o morro</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#ffe1cc"><p class="gi">Toque nos perigos. Não corte as árvores!</p>
+<div class="gbody gb-jogo-morro gplay">
+<div class="hud"><div class="tbar"><i></i></div><b class="tsec">30s</b><span class="lives"></span><span class="prog">0/10</span></div>
+<div class="arena"></div>
+<div class="ready"><h2>Salve o morro</h2><p>Toque no lixo, entulho, vazamentos e rachaduras antes que sumam. Não toque nas árvores!</p><p class="rmini">30 segundos · 3 vidas · quanto mais rápido, mais pontos</p><ul><li><b>30 segundos</b> para completar</li><li><b>3 erros</b> e você perde</li><li>Quanto mais rápido, <b>mais pontos</b> (até 2.000)</li></ul><button class="gobtn" type="button" data-k="morro">Começar!</button></div>
+</div></main></div>
+<div class="view gv" id="v-jogo-sinais" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Caça aos perigos</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#fff1c2"><p class="gi">Toque só nos 6 perigos.</p>
+<div class="gbody gb-jogo-sinais gplay">
+<div class="hud"><div class="tbar"><i></i></div><b class="tsec">30s</b><span class="lives"></span><span class="prog">0/6</span></div>
+<div class="arena"></div>
+<div class="ready"><h2>Caça aos perigos</h2><p>Toque só nas coisas que deixam o morro em perigo. Cuidado com as pegadinhas!</p><p class="rmini">30 segundos · 3 vidas · quanto mais rápido, mais pontos</p><ul><li><b>30 segundos</b> para completar</li><li><b>3 erros</b> e você perde</li><li>Quanto mais rápido, <b>mais pontos</b> (até 2.000)</li></ul><button class="gobtn" type="button" data-k="sinais">Começar!</button></div>
+</div></main></div>
+<div class="view gv" id="v-jogo-rio" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Que água é essa?</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#d8ebff"><p class="gi">Enchente, inundação ou alagamento?</p>
+<div class="gbody gb-jogo-rio gplay">
+<div class="hud"><div class="tbar"><i></i></div><b class="tsec">30s</b><span class="lives"></span><span class="prog">0/6</span></div>
+<div class="arena"></div>
+<div class="ready"><h2>Que água é essa?</h2><p>Leia a situação e diga se é enchente, inundação ou alagamento.</p><p class="rmini">30 segundos · 3 vidas · quanto mais rápido, mais pontos</p><ul><li><b>30 segundos</b> para completar</li><li><b>3 erros</b> e você perde</li><li>Quanto mais rápido, <b>mais pontos</b> (até 2.000)</li></ul><button class="gobtn" type="button" data-k="rio">Começar!</button></div>
+</div></main></div>
+<div class="view gv" id="v-jogo-certo" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Certo ou errado</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#e3f8d2"><p class="gi">Responda 8 certo.</p>
+<div class="gbody gb-jogo-certo gplay">
+<div class="hud"><div class="tbar"><i></i></div><b class="tsec">30s</b><span class="lives"></span><span class="prog">0/8</span></div>
+<div class="arena"></div>
+<div class="ready"><h2>Certo ou errado</h2><p>Na hora da chuva forte, isso é certo ou errado? Responda rápido!</p><p class="rmini">30 segundos · 3 vidas · quanto mais rápido, mais pontos</p><ul><li><b>30 segundos</b> para completar</li><li><b>3 erros</b> e você perde</li><li>Quanto mais rápido, <b>mais pontos</b> (até 2.000)</li></ul><button class="gobtn" type="button" data-k="ce">Começar!</button></div>
+</div></main></div>
+<div class="view gv" id="v-jogo-mochila" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Mochila relâmpago</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#ffe0ec"><p class="gi">Ache os 5 itens da mochila.</p>
+<div class="gbody gb-jogo-mochila gplay">
+<div class="hud"><div class="tbar"><i></i></div><b class="tsec">30s</b><span class="lives"></span><span class="prog">0/5</span></div>
+<div class="arena"></div>
+<div class="ready"><h2>Mochila relâmpago</h2><p>Toque só no que deve ir na mochila de emergência.</p><p class="rmini">30 segundos · 3 vidas · quanto mais rápido, mais pontos</p><ul><li><b>30 segundos</b> para completar</li><li><b>3 erros</b> e você perde</li><li>Quanto mais rápido, <b>mais pontos</b> (até 2.000)</li></ul><button class="gobtn" type="button" data-k="mochila">Começar!</button></div>
+</div></main></div>
+<div class="view gv" id="v-jogo-chuva" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Leia o pluviômetro</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#d8ebff"><p class="gi">1 cm de água = 10 mm de chuva.</p>
+<div class="gbody gb-jogo-chuva gplay">
+<div class="hud"><div class="tbar"><i></i></div><b class="tsec">30s</b><span class="lives"></span><span class="prog">0/6</span></div>
+<div class="arena"></div>
+<div class="ready"><h2>Leia o pluviômetro</h2><p>Descubra quanto choveu e qual é o risco. Lembre: 1 cm = 10 mm.</p><p class="rmini">30 segundos · 3 vidas · quanto mais rápido, mais pontos</p><ul><li><b>30 segundos</b> para completar</li><li><b>3 erros</b> e você perde</li><li>Quanto mais rápido, <b>mais pontos</b> (até 2.000)</li></ul><button class="gobtn" type="button" data-k="chuva">Começar!</button></div>
+</div></main></div>
+<div class="view gv" id="v-jogo-quiz" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Quiz relâmpago</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#efe6ff"><p class="gi">Acerte 6 perguntas.</p>
+<div class="gbody gb-jogo-quiz gplay">
+<div class="hud"><div class="tbar"><i></i></div><b class="tsec">30s</b><span class="lives"></span><span class="prog">0/6</span></div>
+<div class="arena"></div>
+<div class="ready"><h2>Quiz relâmpago</h2><p>Acerte 6 perguntas sobre deslizamentos e inundações.</p><p class="rmini">30 segundos · 3 vidas · quanto mais rápido, mais pontos</p><ul><li><b>30 segundos</b> para completar</li><li><b>3 erros</b> e você perde</li><li>Quanto mais rápido, <b>mais pontos</b> (até 2.000)</li></ul><button class="gobtn" type="button" data-k="quiz">Começar!</button></div>
+</div></main></div>
+<div class="view gv" id="v-jogo-mais" hidden>
+<div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Mais jogos do projeto</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
+<main class="gpage" style="background:#e3f8d2"><p class="gi">Jogos feitos por alunos de semestres anteriores do projeto. Abrem em outra aba.</p>
+<div class="gbody gb-jogo-mais">
+<div class="games">
+<a class="game" style="background:var(--sun)" href="https://gd.games/luizzao/alerta-maximo--o-desafio-da-pr" target="_blank" rel="noopener"><h3>Alerta Máximo</h3><p style="margin:0">Responda antes que o pluviômetro encha.</p><small>por Luiz Henrique Silva Corrêa</small><span class="go">Jogar</span></a>
+<a class="game" style="background:var(--sky)" href="https://deslizamentoinfantil.lovable.app/" target="_blank" rel="noopener"><h3>Prevenir é Proteger</h3><p style="margin:0">Tabuleiro de perguntas para 2 a 4 jogadores.</p><small>por Rodrigo Tavares dos Santos</small><span class="go">Jogar</span></a>
+<a class="game" style="background:var(--pink)" href="https://jogodamemoriaimagens.lovable.app/" target="_blank" rel="noopener"><h3>Jogo da memória</h3><p style="margin:0">Encontre os pares contra o relógio.</p><small>por Rodrigo Tavares dos Santos</small><span class="go">Jogar</span></a>
+<a class="game" style="background:#fff" href="https://online.fliphtml5.com/nfrxs/qglf/" target="_blank" rel="noopener"><h3>Cartilha completa</h3><p style="margin:0">Quadrinhos com Malu, Léo e Gabriel, desenhos e atividades.</p><small>projeto de extensão FECFAU/Unicamp</small><span class="go">Ler</span></a>
+</div>
+</div></main></div>
+<script>
+{
+const MED=[["morro","Salvador do morro"],["sinais","Caçador de perigos"],["rio","Especialista em água"],["ce","Rei do certo ou errado"],["mochila","Mochila pronta"],["chuva","Leitor de chuva"],["quiz","Agente da prevenção"]];
+const got={};const medList=document.getElementById('medList');
+const drawMed=()=>{medList.innerHTML=MED.map(m=>'<li class="'+(got[m[0]]?'ok':'')+'">'+m[1]+'</li>').join('');document.querySelectorAll('.medN').forEach(x=>x.textContent=Object.keys(got).length+'/'+MED.length)};
+const toast=document.getElementById('toast');let tt;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)};
+const earn=k=>{if(got[k])return;got[k]=1;drawMed();const tl=document.querySelector('.tile[data-m="'+k+'"]');if(tl)tl.classList.add('won');const m=MED.find(x=>x[0]===k);say('Medalha: '+m[1]+'! ('+Object.keys(got).length+'/'+MED.length+')')};
+drawMed();
+const mp=document.getElementById('medPanel');document.addEventListener('click',e=>{if(e.target.closest('.chip')){mp.hidden=!mp.hidden;return}if(!e.target.closest('#medPanel'))mp.hidden=true});
+const SB='https://qgwdykeghnrknrjyxjmf.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFnd2R5a2VnaG5ya25yanl4am1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMTYzODYsImV4cCI6MjExMDc5MjM4Nn0.zWFsdpkfT9q9MUpiofODj1wXT46EVB0JKiJbVL8wVgg';
+const mem={};const sg=k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}};const ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}};
+let pid=sg('cv275_pid');if(!pid){pid=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16)));ss('cv275_pid',pid)}
+let best={};try{best=JSON.parse(sg('cv275_best2')||'{}')}catch(e){best={}}
+const total=()=>Object.values(best).reduce((a,b)=>a+b,0);
+const rpc=(fn,args)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(r=>{if(!r.ok)throw new Error('rede');return r.json()});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enviar=()=>rpc('cv275_salvar',{p_id:pid,p_nome:sg('cv275_nome'),p_pontos:total()});
+const NOMES={morro:'Salve o morro',sinais:'Caça aos perigos',rio:'Que água é essa?',ce:'Certo ou errado',mochila:'Mochila relâmpago',chuva:'Leia o pluviômetro',quiz:'Quiz relâmpago'};
+const ov=document.getElementById('fim'),fb=document.getElementById('fimBox');let curGame='';
+const updPts=()=>{document.querySelectorAll('.ptsN').forEach(x=>x.textContent=total())};
+const finish=(g,p,won,msg)=>{curGame=g;const old=best[g]||0;if(p>old){best[g]=p;ss('cv275_best2',JSON.stringify(best))}updPts();
+document.getElementById('fimT').textContent=won?(p>old&&old>0?'Novo recorde!':'Você ganhou!'):'Você perdeu!';document.getElementById('fimBox').classList.toggle('lost',!won);
+document.getElementById('fimP').textContent=p;document.getElementById('fimG').textContent=NOMES[g];document.getElementById('fimM').textContent=msg||'';
+document.getElementById('fimTot').textContent=total();document.getElementById('fimRank').innerHTML='';document.getElementById('fimRank').hidden=true;fb.classList.remove('rk');
+ov.hidden=false;fitFim();document.getElementById('bCol').focus();if(sg('cv275_nome'))enviar().catch(()=>{})};
+const fitFim=()=>{fb.classList.remove('tight','tight2');const over=()=>fb.scrollHeight>fb.clientHeight+1;if(over())fb.classList.add('tight');if(over())fb.classList.add('tight2')};
+let spT1=0,spT2=0,spArgs=null;const spEl=document.getElementById('splash');
+const spDone=()=>{if(!spArgs)return;const a=spArgs;spArgs=null;clearTimeout(spT1);clearTimeout(spT2);spEl.hidden=true;spEl.classList.remove('out');finish(a[0],a[1],a[2],a[3])};
+const spCancel=()=>{spArgs=null;clearTimeout(spT1);clearTimeout(spT2);spEl.hidden=true;spEl.classList.remove('out')};
+const splash=(k,p,won,m)=>{spArgs=[k,p,won,m];spEl.classList.toggle('lost',!won);spEl.classList.remove('out');
+document.getElementById('spS').textContent=won?'Parabéns!':(m||'Não foi dessa vez!');
+document.getElementById('spT').textContent=won?'Você ganhou':'Você perdeu!';
+const n=document.getElementById('spP');n.textContent='0';spEl.hidden=false;
+const t0=performance.now(),D=800;const step=t=>{if(!spArgs)return;const f=Math.min(1,(t-t0)/D);n.textContent=Math.round(p*(1-Math.pow(1-f,3)));if(f<1)requestAnimationFrame(step)};if(p>0)requestAnimationFrame(step);
+spT1=setTimeout(()=>spEl.classList.add('out'),won?1900:1600);spT2=setTimeout(spDone,won?2200:1900)};
+spEl.addEventListener('click',spDone);
+const mostrarCol=r=>{const box=document.getElementById('fimRank');box.hidden=false;setTimeout(fitFim,30);
+box.innerHTML='<div class="pos"><b>'+r.posicao+'º</b><span>lugar de '+r.total+' jogador'+(r.total>1?'es':'')+'</span></div><p>'+esc(sg('cv275_nome'))+', você tem <b>'+r.pontos+' pontos</b> somando todos os jogos.</p><ol class="mini" id="miniTop"></ol>';
+rpc('cv275_top',{p_limite:5}).then(t=>{document.getElementById('miniTop').innerHTML=t.map(x=>'<li><span>'+x.posicao+'º '+esc(x.nome)+'</span><b>'+x.pontos+'</b></li>').join('')}).catch(()=>{})};
+const verCol=()=>{const box=document.getElementById('fimRank');box.hidden=false;fb.classList.add('rk');setTimeout(fitFim,30);
+if(!sg('cv275_nome')){box.innerHTML='<form id="fNome"><label for="iNome">Escreva seu nome ou apelido para entrar no ranking:</label><div class="row"><input id="iNome" maxlength="20" autocomplete="nickname" placeholder="Ex.: Malu do 6º A" required><button class="btn" type="submit">Salvar</button></div><small>Use um apelido. Não precisa do sobrenome.</small></form>';
+setTimeout(()=>document.getElementById('iNome').focus(),50);
+document.getElementById('fNome').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('iNome').value.trim().slice(0,20);if(!n)return;ss('cv275_nome',n);box.innerHTML='<p>Calculando sua colocação...</p>';enviar().then(mostrarCol).catch(()=>{box.innerHTML='<p>Não consegui conectar ao ranking agora. Seus pontos ficaram guardados neste aparelho; tente de novo daqui a pouco.</p>'})});return}
+box.innerHTML='<p>Calculando sua colocação...</p>';enviar().then(mostrarCol).catch(()=>{box.innerHTML='<p>Não consegui conectar ao ranking agora. Tente de novo daqui a pouco.</p>'})};
+const GAMES={};
+const VK={morro:'morro',sinais:'sinais',rio:'rio',ce:'certo',mochila:'mochila',chuva:'chuva',quiz:'quiz'};
+const KV={};for(const k in VK)KV['jogo-'+VK[k]]=k;
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const G={key:null,end:0,iv:null,lives:3,done:0,need:0,running:false,v:null,t0:0};
+const q=s=>G.v.querySelector(s);
+const hud=()=>{if(!G.v)return;q('.lives').innerHTML='<span>'+'♥'.repeat(Math.max(0,G.lives))+'</span>'+'♥'.repeat(3-Math.max(0,G.lives));q('.prog').textContent=G.done+'/'+G.need};
+const tick=()=>{const rem=(G.end-performance.now())/1000;const r=Math.max(0,rem);const bar=q('.tbar i');bar.style.width=(r/30*100)+'%';bar.style.background=r<=10?'#e63946':r<=20?'#ffc93c':'#3aa655';q('.tsec').textContent=Math.ceil(r)+'s';if(rem<=0)lose('O tempo acabou!')};
+const stopRun=()=>{G.running=false;clearInterval(G.iv);G.iv=null;if(G.key&&GAMES[G.key].stop)GAMES[G.key].stop()};
+const prep=k=>{stopRun();G.key=k;G.v=document.getElementById('v-jogo-'+VK[k]);G.lives=3;G.done=0;G.need=GAMES[k].need;hud();q('.tbar i').style.width='100%';q('.tbar i').style.background='#3aa655';q('.tsec').textContent='30s';q('.arena').innerHTML='';q('.ready').hidden=false};
+const startGame=k=>{if(sg('cv275_nome'))rpc('cv275_jogando',{p_id:pid}).catch(()=>{});prep(k);q('.ready').hidden=true;G.running=true;G.t0=performance.now();G.end=G.t0+30000;GAMES[k].start(q('.arena'));G.iv=setInterval(tick,100);tick()};
+const flash=c=>{const a=q('.arena');a.classList.remove('fl-ok','fl-no');void a.offsetWidth;a.classList.add(c)};
+const hit=()=>{if(!G.running)return false;G.done++;hud();flash('fl-ok');if(G.done>=G.need){win();return false}return true};
+const miss=m=>{if(!G.running)return false;G.lives--;hud();flash('fl-no');if(m)say(m);if(G.lives<=0){lose(G.key==='morro'?'O morro deslizou! Perigos demais ficaram para trás.':'Você errou 3 vezes!');return false}return true};
+const win=()=>{const rem=Math.max(0,(G.end-performance.now())/1000);const used=Math.min(30,Math.round((performance.now()-G.t0)/100)/10);const k=G.key;stopRun();const pts=Math.round(100+1900*Math.pow(Math.min(30,rem)/30,2));earn(k);setTimeout(()=>splash(k,pts,true,'Você terminou em '+String(used).replace('.',',')+' segundos.'),350)};
+const lose=m=>{const k=G.key;stopRun();setTimeout(()=>splash(k,0,false,m),350)};
+const btnRow=(opts,cb)=>{const d=document.createElement('div');d.className='opts3 n'+opts.length;opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.t;b.addEventListener('click',()=>cb(o,b,d));d.appendChild(b)});return d};
+
+/* ---------- Salve o morro ---------- */
+let MZH=300;const hillY=x=>MZH*0.66-MZH*0.4*Math.sin(Math.PI*x/400);
+const HZ={lixo:'<ellipse cx="0" cy="4" rx="18" ry="15" fill="#4a4f57" stroke="#1d2433" stroke-width="3"/><path d="M-6-11 0-5 6-11" fill="none" stroke="#1d2433" stroke-width="3"/>',
+entulho:'<rect x="-20" y="-4" width="18" height="14" fill="#9aa3ad" stroke="#1d2433" stroke-width="3"/><rect x="0" y="-10" width="20" height="20" fill="#c2c8cf" stroke="#1d2433" stroke-width="3"/><rect x="-10" y="-16" width="14" height="12" fill="#7d8792" stroke="#1d2433" stroke-width="3"/>',
+cano:'<rect x="-22" y="-6" width="34" height="12" rx="3" fill="#8a8f96" stroke="#1d2433" stroke-width="3"/><path d="M14 4c0 6 4 8 4 12M20 0c2 6 6 7 6 12" fill="none" stroke="#2a6fdb" stroke-width="4" stroke-linecap="round"/>',
+rachadura:'<path d="M-18-14-6-4-12 4 2 10-4 18" fill="none" stroke="#1d2433" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-18-14-6-4-12 4 2 10-4 18" fill="none" stroke="#e63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+arvore:'<rect x="-4" y="0" width="8" height="20" fill="#7a4a2a" stroke="#1d2433" stroke-width="3"/><circle cy="-8" r="17" fill="#3aa655" stroke="#1d2433" stroke-width="3"/>'};
+let mz={timers:[],items:[]};
+
+GAMES.morro={need:10,start(ar){const rr=ar.getBoundingClientRect();MZH=Math.round(Math.min(720,Math.max(260,400*(rr.height||300)/(rr.width||400))));let hp='M0 '+MZH+'V'+hillY(0);for(let x=0;x<=400;x+=10)hp+='L'+x+' '+hillY(x).toFixed(1);hp+='V'+MZH+'Z';
+ar.innerHTML='<svg viewBox="0 0 400 '+MZH+'" preserveAspectRatio="xMidYMid meet" class="mzsvg"><rect width="400" height="'+MZH+'" fill="#9fb2c6"/><g fill="#7d8fa3" stroke="#1d2433" stroke-width="3"><path d="M40 60a26 26 0 0 1 48-18 30 30 0 0 1 56 10 22 22 0 0 1 4 42H46a18 18 0 0 1-6-34Z"/><path d="M240 40a22 22 0 0 1 42-14 28 28 0 0 1 50 10 20 20 0 0 1 4 38H246a16 16 0 0 1-6-34Z"/></g><path d="'+hp+'" fill="#c97b3d" stroke="#1d2433" stroke-width="4"/><rect y="'+(MZH-18)+'" width="400" height="18" fill="#2a6fdb"/><g id="mzI"></g></svg>';
+const lay=ar.querySelector('#mzI');mz={timers:[],items:[]};let n=0;
+const spawn=()=>{if(!G.running)return;n++;const tree=Math.random()<0.22&&n>2;const types=['lixo','entulho','cano','rachadura'];const type=tree?'arvore':types[Math.floor(Math.random()*4)];
+let x,y,tries=0;do{x=50+Math.random()*300;y=hillY(x)+30+Math.random()*Math.max(10,MZH-50-hillY(x)-40);tries++}while(tries<20&&mz.items.some(o=>Math.hypot(o.x-x,o.y-y)<72));
+const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate('+x.toFixed(0)+' '+y.toFixed(0)+') scale(1.5)');g.setAttribute('class','hz pop');g.innerHTML=HZ[type]+'<circle r="30" fill="transparent"/>';lay.appendChild(g);
+const it={x,y,g,type};mz.items.push(it);const life=Math.max(1900,3300-G.done*120);
+const rm=()=>{g.remove();mz.items=mz.items.filter(o=>o!==it)};
+const to=setTimeout(()=>{if(!G.running||!g.isConnected)return;rm();if(type!=='arvore')miss('Um perigo ficou no morro e ele enfraqueceu!')},life);mz.timers.push(to);
+g.addEventListener('pointerdown',e=>{e.preventDefault();if(!G.running||!g.isConnected)return;clearTimeout(to);rm();if(type==='arvore')miss('Não corte as árvores! As raízes seguram o solo.');else hit()});
+const next=setTimeout(spawn,Math.max(550,1050-G.done*45));mz.timers.push(next)};
+mz.timers.push(setTimeout(spawn,300))},stop(){mz.timers.forEach(clearTimeout);mz.timers=[]}};
+
+/* ---------- Caça aos perigos ---------- */
+const PERIGO=['Rachadura nova na parede','Poste torto','Muro “barrigudo”','Árvore inclinando','Água barrenta saindo do morro','Porta emperrando de repente','Estalos vindo do morro','Chão afundando','Lixo jogado no barranco','Cano vazando no morro','Casa no pé do barranco cortado'];
+const SEGURO=['Árvores plantadas no morro','Grama cobrindo a encosta','Canaleta limpa','Bueiro limpo','Parede sem rachaduras','Muro de arrimo bem feito','Lixo na lixeira','Casa em terreno plano','Calha levando água para o bueiro','Poste reto'];
+GAMES.sinais={need:6,start(ar){const it=sh(sh(PERIGO).slice(0,6).map(t=>({t,p:1})).concat(sh(SEGURO).slice(0,6).map(t=>({t,p:0}))));
+ar.innerHTML='<div class="gridg g34"></div>';const gr=ar.firstChild;it.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.t;b.addEventListener('click',()=>{if(!G.running||b.disabled)return;b.disabled=true;if(o.p){b.classList.add('ok');hit()}else{b.classList.add('no');miss('Isso não é perigo!')}});gr.appendChild(b)})}};
+
+/* ---------- Que água é essa? ---------- */
+const AGUA=[['Choveu muito e o rio ficou cheinho, na beirada, mas não saiu do lugar.','e'],['O nível do rio subiu até o topo das margens, sem transbordar.','e'],['O córrego está bem mais alto que o normal, mas a água continua dentro dele.','e'],['O rio subiu depois da chuva e encostou na borda do canal.','e'],
+['O rio transbordou e a água entrou nas casas perto da margem.','i'],['A água saiu do rio e cobriu a praça ao lado dele.','i'],['O córrego passou por cima das margens e invadiu o bairro.','i'],['A várzea do rio ficou toda coberta de água do rio.','i'],
+['A rua encheu de água porque o bueiro entupiu de lixo.','a'],['Longe de qualquer rio, a avenida ficou alagada depois da chuva.','a'],['A água da chuva se acumulou no asfalto e não tinha para onde escoar.','a'],['O túnel da cidade encheu de água da chuva.','a']];
+const rioSvg=t=>{const y=t==='e'?205:t==='i'?150:320;const st=t==='a'?24:0;return '<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet"><rect width="640" height="400" fill="#bfe6ff"/><path d="M0 200h170l60 150h180l60-150h170v200H0Z" fill="#8b5a2b" stroke="#1d2433" stroke-width="5"/><rect x="0" y="'+y+'" width="640" height="'+(400-y)+'" fill="#2a6fdb" opacity=".85"/><path d="M0 200h170l60 150h180l60-150h170" fill="none" stroke="#1d2433" stroke-width="5"/><rect x="480" y="188" width="160" height="12" fill="#555" stroke="#1d2433" stroke-width="3"/>'+(st?'<rect x="480" y="'+(188-st)+'" width="160" height="'+st+'" fill="#2a6fdb" opacity=".85"/>':'')+'<g transform="translate(70 200)"><rect x="-26" y="-40" width="52" height="40" fill="#fff" stroke="#1d2433" stroke-width="4"/><path d="M-34-38 0-66 34-38Z" fill="#e63946" stroke="#1d2433" stroke-width="4" stroke-linejoin="round"/></g><text x="560" y="230" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="22" fill="#1d2433">rua</text><text x="320" y="390" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="22" fill="#fff">rio</text></svg>'};
+GAMES.rio={need:6,start(ar){const pool=sh(AGUA);let i=0;const show=()=>{const [txt,t]=pool[i%pool.length];i++;ar.innerHTML='<div class="qw"><div class="qfig">'+rioSvg(t)+'</div><p class="qt"></p></div>';ar.querySelector('.qt').textContent=txt;
+ar.firstChild.appendChild(btnRow([{t:'Enchente',v:'e'},{t:'Inundação',v:'i'},{t:'Alagamento',v:'a'}],(o,b,d)=>{if(!G.running||d.dataset.lock)return;d.dataset.lock=1;const ok=o.v===t;b.classList.add(ok?'ok':'no');const go=ok?hit():miss('Era '+({e:'enchente',i:'inundação',a:'alagamento'}[t])+'!');if(go)setTimeout(show,450)}))};show()}};
+
+/* ---------- Certo ou errado ---------- */
+const CEP=[['Ir para um lugar alto quando a água subir.',1],['Ligar 199 para a Defesa Civil.',1],['Plantar árvores nas encostas.',1],['Jogar o lixo na lixeira.',1],['Pedir para um adulto desligar a energia na enchente.',1],['Sair de casa se aparecer rachadura nova na parede.',1],['Deixar uma mochila de emergência pronta.',1],['Seguir as orientações dos bombeiros.',1],['Avisar os vizinhos quando ver sinais de deslizamento.',1],['Cadastrar o celular para receber alertas da Defesa Civil.',1],
+['Andar na água da enchente se ela parecer rasa.',0],['Atravessar rua alagada de carro.',0],['Jogar lixo no barranco.',0],['Cortar as árvores do morro.',0],['Encostar em postes durante a enchente.',0],['Voltar para casa antes da Defesa Civil liberar.',0],['Brincar na correnteza depois da chuva.',0],['Cortar o barranco para construir sem ajuda técnica.',0],['Comer comida que encostou na água da enchente.',0],['Ignorar portas e janelas que começaram a emperrar.',0]];
+GAMES.ce={need:8,start(ar){const pool=sh(CEP);let i=0;const show=()=>{const [txt,v]=pool[i++%pool.length];ar.innerHTML='<div class="qw"><p class="qt big"></p></div>';ar.querySelector('.qt').textContent=txt;
+ar.firstChild.appendChild(btnRow([{t:'Certo',v:1,c:'c'},{t:'Errado',v:0,c:'e'}],(o,b,d)=>{if(!G.running||d.dataset.lock)return;d.dataset.lock=1;const ok=o.v===v;b.classList.add(ok?'ok':'no');const go=ok?hit():miss(v?'Isso era certo!':'Isso era errado!');if(go)setTimeout(show,380)}));ar.querySelectorAll('.opts3 button')[0].classList.add('bc');ar.querySelectorAll('.opts3 button')[1].classList.add('be')};show()}};
+
+/* ---------- Mochila relâmpago ---------- */
+const BOM=['Documentos em saco plástico','Remédios da família','Lanterna','Pilhas extras','Rádio à pilha','Água potável','Biscoitos e enlatados','Roupas secas','Carregador do celular','Kit de primeiros socorros','Apito','Agasalho'];
+const RUIM=['Videogame','Bola de futebol','Sorvete','Travesseiro gigante','Skate','Televisão','Patins','Bolo de aniversário','Aquário','Violão'];
+GAMES.mochila={need:5,start(ar){const it=sh(sh(BOM).slice(0,5).map(t=>({t,g:1})).concat(sh(RUIM).slice(0,4).map(t=>({t,g:0}))));ar.innerHTML='<div class="gridg g33"></div>';const gr=ar.firstChild;
+it.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.t;b.addEventListener('click',()=>{if(!G.running||b.disabled)return;b.disabled=true;if(o.g){b.classList.add('ok');hit()}else{b.classList.add('no');miss(o.t+' não ajuda numa emergência!')}});gr.appendChild(b)})}};
+
+/* ---------- Leia o pluviômetro ---------- */
+const tubo=cm=>{const h=Math.min(100,cm/20*100);return '<div class="tubo2"><div class="tw" style="height:'+h+'%"></div><span class="tz">0</span><span class="tm">20 cm</span></div>'};
+const fmtN=n=>String(n).replace('.',',');
+GAMES.chuva={need:6,start(ar){let i=0;const show=()=>{i++;let fig,txt,opts,ans;
+if(i%2){const cm=sh([0.5,1,1.5,2,3,4,5,6,8,10,12,15])[0];fig=tubo(cm);txt='O pluviômetro juntou '+fmtN(cm)+' cm de água. Quantos milímetros choveu?';ans=cm*10;opts=sh([cm*10,cm,cm*100]).map(v=>({t:fmtN(v)+' mm',v}))}
+else{const lv=sh([[10,'b'],[20,'b'],[25,'b'],[40,'a'],[60,'a'],[90,'a'],[130,'p'],[200,'p'],[300,'p'],[600,'p']])[0];fig=tubo(lv[0]/10);txt='Choveu '+lv[0]+' mm em um dia. Qual é o risco?';ans=lv[1];opts=[{t:'Baixo',v:'b'},{t:'Atenção',v:'a'},{t:'Alto',v:'p'}]}
+ar.innerHTML='<div class="qw qside"><div class="qfig">'+fig+'</div><p class="qt"></p></div>';ar.querySelector('.qt').textContent=txt;
+ar.firstChild.appendChild(btnRow(opts,(o,b,d)=>{if(!G.running||d.dataset.lock)return;d.dataset.lock=1;const ok=o.v===ans;b.classList.add(ok?'ok':'no');const go=ok?hit():miss(typeof ans==='number'?'1 cm = 10 mm. A resposta era '+fmtN(ans)+' mm.':'Até 30 mm: baixo. Até 100 mm: atenção. Mais que isso: alto.');if(go)setTimeout(show,450)}))};show()}};
+
+/* ---------- Quiz relâmpago ---------- */
+const QZ=[['Qual é a principal causa dos deslizamentos?','Chuva forte e prolongada','Vento forte','Calor'],['Qual é o telefone da Defesa Civil?','199','190','192'],['Qual é o telefone dos Bombeiros?','193','199','180'],['Por que as árvores ajudam o morro?','As raízes seguram o solo','Fazem sombra','Atraem chuva'],['Qual doença pode vir da água da enchente?','Leptospirose','Catapora','Sarampo'],['O que mede a quantidade de chuva?','Pluviômetro','Termômetro','Bússola'],['Qual destes é sinal de deslizamento?','Poste torto','Céu azul','Grama verde'],['Lixo no bueiro pode causar...','Alagamento','Terremoto','Seca'],['Onde foi a tragédia de 2023 no litoral de SP?','Vila do Sahy','Copacabana','Pantanal'],['Viu rachadura nova na casa do morro. O que fazer?','Sair e avisar a Defesa Civil','Pintar a parede','Ignorar'],['Cidade com muito asfalto e pouca área verde tem mais...','Alagamentos','Neve','Terremotos'],['Na inundação, a água...','Sai do rio e invade as margens','Some do rio','Congela'],['Para receber alertas no celular, mande o CEP para...','40199','190','100'],['O que vai na mochila de emergência?','Lanterna e pilhas','Videogame','Bola']];
+GAMES.quiz={need:6,start(ar){const pool=sh(QZ);let i=0;const show=()=>{const qq=pool[i++%pool.length];ar.innerHTML='<div class="qw"><p class="qt big"></p></div>';ar.querySelector('.qt').textContent=qq[0];
+ar.firstChild.appendChild(btnRow(sh([1,2,3]).map(k=>({t:qq[k],v:k})),(o,b,d)=>{if(!G.running||d.dataset.lock)return;d.dataset.lock=1;const ok=o.v===1;b.classList.add(ok?'ok':'no');const go=ok?hit():miss('Resposta certa: '+qq[1]);if(go)setTimeout(show,450)}))};show()}};
+
+document.addEventListener('click',e=>{const b=e.target.closest('.gobtn');if(!b)return;startGame(b.dataset.k)});
+
+document.getElementById('bCol').addEventListener('click',()=>{if(!sg('cv275_nome')){pedirNome(()=>abrirRank(true));return}abrirRank(true)});
+document.getElementById('bDeNovo').addEventListener('click',()=>{ov.hidden=true;startGame(curGame)});
+document.getElementById('bOutro').addEventListener('click',()=>{ov.hidden=true;go('jogos')});
+document.getElementById('fimX').addEventListener('click',()=>{ov.hidden=true;if(curGame)prep(curGame)});
+let rkPrev='';const loadRank=quiet=>{const L=document.getElementById('rkList'),me=document.getElementById('rkMe');if(!quiet)L.innerHTML='<li class="msg">Carregando...</li>';
+const nome=sg('cv275_nome');if(!quiet)me.textContent=nome?'Você: '+nome+' com '+total()+' pontos.':'Escreva seu nome para entrar no ranking.';
+const p=nome&&!quiet?enviar().then(r=>{me.textContent='Você ('+nome+') está em '+r.posicao+'º lugar de '+r.total+', com '+r.pontos+' pontos.'}).catch(()=>{}):Promise.resolve();
+p.then(()=>rpc('cv275_top2',{p_limite:30,p_id:pid})).then(t=>{const old=rkPrev.split('|');const sig=t.map(x=>x.nome+':'+x.pontos);rkPrev=sig.join('|');
+const mine=t.find(x=>x.eu);if(mine&&quiet)me.textContent='Você ('+nome+') está em '+mine.posicao+'º lugar, com '+mine.pontos+' pontos.';
+L.innerHTML=t.length?t.map((x,i)=>'<li class="'+(x.eu?'me ':'')+(rkPrev&&old.length>1&&!old.includes(sig[i])?'novo':'')+'"><span class="n">'+x.posicao+'º</span><span class="nm">'+esc(x.nome)+(x.ativo?'<small>jogando</small>':'')+'</span><b>'+x.pontos+'</b></li>').join(''):'<li class="msg">Ninguém no ranking ainda. Seja o primeiro!</li>'}).catch(()=>{if(!quiet)L.innerHTML='<li class="msg">Não consegui carregar o ranking agora.</li>'})};
+let rkIv=0;const rkCardEl=document.getElementById('rkCard');
+const abrirRank=pos=>{document.getElementById('rkBtns').hidden=!pos;ov.hidden=true;rkCardEl.hidden=false;loadRank();clearInterval(rkIv);rkIv=setInterval(()=>{if(rkCardEl.hidden){clearInterval(rkIv);return}if(!document.hidden)loadRank(true)},3000)};
+const fecharRank=()=>{rkCardEl.hidden=true;clearInterval(rkIv)};
+document.getElementById('rkDeNovo').addEventListener('click',()=>{fecharRank();if(curGame)startGame(curGame)});
+document.getElementById('rkOutro').addEventListener('click',()=>{fecharRank();go('jogos')});
+const nomeCardEl=document.getElementById('nomeCard');let nomeCb=null;
+const pedirNome=cb=>{nomeCb=cb||null;const i=document.getElementById('iNome0');i.value=sg('cv275_nome')||'';nomeCardEl.hidden=false;setTimeout(()=>{i.focus();i.select()},60)};
+document.getElementById('fNome0').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('iNome0').value.trim().replace(/ +/g,' ').slice(0,20);if(!n)return;
+const old=sg('cv275_nome');if(old&&old.toLowerCase()!==n.toLowerCase()){pid=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();ss('cv275_pid',pid);best={};ss('cv275_best2','{}');updPts()}
+ss('cv275_nome',n);nomeCardEl.hidden=true;enviar().then(()=>ticker()).catch(()=>{});say('Olá, '+n+'! Bons jogos!');const cb=nomeCb;nomeCb=null;if(cb)cb();if(!rkCardEl.hidden)loadRank()});
+document.getElementById('rkTroca').addEventListener('click',()=>pedirNome())
+document.getElementById('rkX').addEventListener('click',fecharRank);rkCardEl.addEventListener('click',e=>{if(e.target.id==='rkCard')fecharRank()});
+updPts();
+const VIEWS=['jogo-morro','jogo-sinais','jogo-rio','jogo-certo','jogo-mochila','jogo-chuva','jogo-quiz','jogo-mais'];
+const go=h=>{h=h||'inicio';if(spArgs)spCancel();if(h==='ranking'){abrirRank(false);return}if(!rkCardEl.hidden)fecharRank();const v=VIEWS.includes(h)?'v-'+h:'v-home';
+if(G.running)stopRun();document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!==v});if(KV[h])prep(KV[h]);if(v==='v-ranking')loadRank();if(v==='v-home')ticker();
+if(v==='v-home'&&h!=='inicio'){const el=document.getElementById(h);if(el){requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth'}));return}}
+requestAnimationFrame(()=>{window.scrollTo(0,0);document.querySelectorAll('.gpage').forEach(g=>g.scrollTop=0)})};
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.target==='_blank')return;const h=a.getAttribute('data-go')||(a.getAttribute('href')||'');const i=h.indexOf('#');const k=a.hasAttribute('data-go')?h:(i<0?'':h.slice(i+1));if(!k)return;e.preventDefault();e.stopPropagation();go(k)},true);
+
+const fitH=()=>{const coarse=matchMedia('(pointer:coarse)').matches;let H=innerHeight;if(coarse&&window.top!==window&&screen.height){H=Math.min(H,Math.max(380,screen.height-245))}const de=document.documentElement;de.style.setProperty('--appH',H+'px');de.classList.toggle('h760',H<=760);de.classList.toggle('h640',H<=640);de.classList.toggle('h500',H<=500)};
+fitH();addEventListener('resize',fitH);addEventListener('orientationchange',()=>setTimeout(fitH,300));
+setInterval(()=>{if(!document.hidden&&!document.getElementById('v-home').hidden)ticker()},8000);
+const ticker=()=>{rpc('cv275_top',{p_limite:5}).then(t=>{const el=document.getElementById('rkTicker');el.textContent=t.length?t.map(x=>x.posicao+'º '+x.nome+' '+x.pontos).join(' · '):'seja o primeiro!'}).catch(()=>{})};
+ticker();pedirNome();
+window.go=go;go((location.hash||'').slice(1));
+}
+</script>
+</body>
+</html>

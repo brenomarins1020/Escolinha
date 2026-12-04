@@ -592,6 +592,9 @@ html.h500 .big .online{display:none!important}html.h500 .pk .tile.duelo.big{gap:
 .pk .tile.duelo.big{gap:4px;padding:8px 10px}
 @media(max-width:600px){.big .bigt svg{display:none}.big .bigt{gap:6px}.big .online{font-size:10px!important;padding:1px 7px 1px 5px!important}}
 @media(max-height:700px){.pk .tile.duelo.big .onq{display:none}}
+.kbl{position:fixed;inset:0;pointer-events:none;z-index:80}
+.kb{position:fixed;transform:translate(-50%,-50%);min-width:28px;height:28px;padding:0 6px;border-radius:9px;background:#1d2433;color:#ffd84d;border:2px solid #fff;display:grid;place-items:center;font:800 17px/1 Nunito,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.kb.kbw{transform:translate(-50%,0);font-size:14px;height:24px}
 </style>
 </head>
 <body>
@@ -1190,11 +1193,44 @@ ups.slice(0,2).forEach(u=>{const passou=dns.filter(d=>d.p>u.p).map(d=>d.eu?'voc�
 dns.filter(d=>d.eu).forEach(d=>notif(false,'<b>Você</b> caiu para <b>'+d.p+'º lugar</b>. Jogue de novo para recuperar!'));
 if(!ups.length)dns.filter(d=>!d.eu).slice(0,1).forEach(d=>notif(false,'<b>'+esc(d.n)+'</b> desceu para <b>'+d.p+'º lugar</b>'))}
 rkPos=pos}).catch(()=>{})};
-const VER='v22';
+const VER='v23';
 const idle=()=>!G.running&&!DL.play&&!DL.lob&&document.getElementById('fim').hidden&&document.getElementById('splash').hidden&&document.getElementById('nomeCard').hidden&&document.getElementById('rkCard').hidden;
 let novaVer=false;const verChk=()=>{if(window.top!==window||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)novaVer=true;if(novaVer&&idle()&&!document.getElementById('v-home').hidden)location.reload()}).catch(()=>{})};
 setInterval(verChk,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verChk()});
 ticker();pedirNome();
+const KB={on:matchMedia('(any-pointer:fine)').matches,map:new Map(),els:[]};
+const vis=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();return r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(el).visibility!=='hidden'&&!el.closest('[hidden]')};
+const kbAlvos=()=>{const $=id=>document.getElementById(id);
+if(!$('nomeCard').hidden)return{t:[]};
+if(!$('splash').hidden)return{t:[],any:$('splash')};
+if(!$('fim').hidden)return{t:['bCol','bDeNovo','bOutro'].map($).filter(vis),esc:$('fimX')};
+if(!$('rkCard').hidden)return{t:[...document.querySelectorAll('#rkBtns button')].filter(vis),esc:$('rkX')};
+const v=document.querySelector('.view:not([hidden])');if(!v)return{t:[]};
+const back=v.querySelector('.back');
+if(v.id==='v-home')return{t:[...document.querySelectorAll('#jogos .tile')].filter(vis)};
+if(v.id==='v-jogo-duelo'){if(!$('dlLobby').hidden)return{t:[...document.querySelectorAll('#dlList .dlp')].filter(vis),esc:back};
+if(!$('dlQz').hidden)return{t:[...document.querySelectorAll('#qzO:not([hidden]) button:not(:disabled)')].filter(vis),esc:back};
+const ar=$('dlA').getBoundingClientRect();const dentro=el=>{const r=el.getBoundingClientRect();const cy=r.top+r.height/2,cx=r.left+r.width/2;return cy>ar.top+8&&cy<ar.bottom-8&&cx>ar.left&&cx<ar.right};return{t:[...document.querySelectorAll('#dlA .it:not(.pop):not(.pop-bad):not(.grow):not(.up):not(.taken), #dlA .mc:not(.up):not(:disabled)')].filter(vis).filter(dentro),esc:back}}
+const rd=v.querySelector('.ready');if(rd&&!rd.hidden&&vis(rd))return{t:[],go:rd.querySelector('.gobtn'),esc:back};
+return{t:[...v.querySelectorAll('.arena button:not(:disabled), .arena .hz, .gb-jogo-mais a')].filter(vis),esc:back}};
+const kbLayer=document.createElement('div');kbLayer.className='kbl';document.body.appendChild(kbLayer);
+const kbLoop=()=>{requestAnimationFrame(kbLoop);if(KB.on){const ps=document.querySelector('.pk-s');if(ps)ps.textContent='No Chromebook: aperte o NÚMERO do jogo no teclado! Nos jogos, aperte os números que aparecem.'}if(!KB.on){if(kbLayer.childElementCount)kbLayer.innerHTML='';return}
+const A=kbAlvos();const els=A.t.slice(0,10);for(const [el] of KB.map)if(!els.includes(el))KB.map.delete(el);
+const used=new Set(KB.map.values());for(const el of els)if(!KB.map.has(el)){let n=1;while(used.has(n))n++;if(n>10)continue;KB.map.set(el,n);used.add(n)}
+KB.els=els;const need=els.filter(e=>KB.map.has(e));while(kbLayer.childElementCount<need.length+1)kbLayer.appendChild(document.createElement('span'));
+need.forEach((el,i)=>{const b=kbLayer.children[i];const r=el.getBoundingClientRect();const n=KB.map.get(el);b.className='kb';b.textContent=n===10?'0':n;b.style.left=(r.left+Math.min(16,r.width/4))+'px';b.style.top=(r.top+Math.min(16,r.height/4))+'px';b.style.display=''});
+for(let i=need.length;i<kbLayer.childElementCount;i++)kbLayer.children[i].style.display='none';
+const g=kbLayer.lastChild;if(A.go&&vis(A.go)){const r=A.go.getBoundingClientRect();g.className='kb kbw';g.textContent='Enter';g.style.left=(r.left+r.width/2)+'px';g.style.top=(r.bottom+4)+'px';g.style.display=''}else if(!need.length||g.className!=='kb')g.style.display='none'};
+requestAnimationFrame(kbLoop);
+const kbAct=el=>{if(!el)return;if(el.classList.contains('it')||el.classList.contains('hz')){const r=el.getBoundingClientRect();el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,pointerType:'mouse'}));if(el.classList.contains('hz'))return;return}el.click()};
+document.addEventListener('keydown',e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+if(!KB.on){KB.on=true}const A=kbAlvos();
+if(A.any){e.preventDefault();A.any.click();return}
+if((e.key==='Enter'||e.key===' ')&&A.go){e.preventDefault();A.go.click();return}
+if(e.key==='Escape'&&A.esc){e.preventDefault();A.esc.click();return}
+if(e.key==='r'||e.key==='R'){const v=document.querySelector('.view:not([hidden])');if(v&&v.id==='v-home'&&document.getElementById('rkCard').hidden){e.preventDefault();go('ranking')}return}
+let n=/^[0-9]$/.test(e.key)?(e.key==='0'?10:+e.key):0;if(!n)return;e.preventDefault();
+for(const [el,k] of KB.map)if(k===n&&A.t.includes(el)){kbAct(el);return}});
 window.go=go;try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}go('inicio');scrollTo(0,0);
 }
 </script>

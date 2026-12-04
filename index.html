@@ -510,6 +510,26 @@ html.h640 .dlhead p{display:none}html.h640 .dlbtns button{min-height:52px;font-s
 .fx.opp{color:#fff;background:#e8344e;-webkit-text-stroke:0;font-size:15px;border:2px solid var(--line);border-radius:999px;padding:1px 9px}
 .fx.sm{font-size:16px;-webkit-text-stroke:0;color:#fff;background:#e8344e;border:2px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.ins1 .ok{animation:none}}
+.dlintro{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
+.dlintro[hidden]{display:none}
+.dlintro.in>*{animation:inUp .45s cubic-bezier(.22,1,.36,1) both}.dlintro.in>*:nth-child(2){animation-delay:.05s}.dlintro.in>*:nth-child(3){animation-delay:.1s}.dlintro.in>*:nth-child(4){animation-delay:.15s}.dlintro.in>*:nth-child(5){animation-delay:.2s}
+@keyframes inUp{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+.dlintro .vs{font:800 16px Nunito,sans-serif;background:#1d2433;color:#ffd84d;border-radius:999px;padding:3px 12px}
+.dlintro small{font:800 14px Nunito,sans-serif;background:#fff;color:#1d2433;border:2px solid var(--line);border-radius:999px;padding:2px 10px}
+.dlintro b{font:800 clamp(28px,8vw,42px)/1.05 "Baloo 2",Nunito,sans-serif;color:#fff;-webkit-text-stroke:3px #1d2433;paint-order:stroke}
+.dlintro p{margin:0;font:800 15px Nunito,sans-serif;background:rgba(255,255,255,.92);color:#1d2433;border:2px solid var(--line);border-radius:12px;padding:3px 10px}
+.dlintro .demo{position:relative;width:120px;height:70px}
+.dlintro .dg{position:absolute;left:30px;top:6px;font-size:44px;animation:dg 1.2s infinite}
+.dlintro .hand{position:absolute;left:58px;top:30px;font-size:36px;animation:hand 1.2s infinite}
+.dlintro .pl{position:absolute;left:70px;top:-6px;font:800 20px "Baloo 2",Nunito,sans-serif;color:#ffe14d;-webkit-text-stroke:2px #1d2433;paint-order:stroke;opacity:0;animation:pl 1.2s infinite}
+@keyframes hand{0%,100%{transform:translate(14px,14px)}40%{transform:translate(0,0)}50%{transform:translate(0,2px) scale(.9)}}
+@keyframes dg{0%,45%{transform:scale(1);opacity:1}60%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+@keyframes pl{0%,45%{opacity:0;transform:translateY(6px)}55%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.dlintro .cn{font:800 clamp(56px,16vw,90px)/1 "Baloo 2",Nunito,sans-serif;color:#fff;-webkit-text-stroke:4px #1d2433;paint-order:stroke}
+.dlintro .cn.tk{animation:tk .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tk{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}
+html.h640 .dlintro .demo{display:none}html.h500 .dlintro p{display:none}
+@media (prefers-reduced-motion:reduce){.dlintro.in>*,.dlintro .dg,.dlintro .hand,.dlintro .pl,.dlintro .cn.tk{animation:none}.dlintro .pl{opacity:1}}
 </style>
 </head>
 <body>
@@ -793,8 +813,8 @@ html.h640 .dlhead p{display:none}html.h640 .dlbtns button{min-height:52px;font-s
 <section class="dls" id="dlPlay" hidden>
 <div class="dlsc"><div class="dlrow me"><span class="dlnm" id="dlN1">Você</span><div class="dlbar"><i id="dlB1"></i></div><b id="dlS1">0</b></div>
 <div class="dlrow op"><span class="dlnm" id="dlN2">Adversário</span><div class="dlbar"><i id="dlB2"></i></div><b id="dlS2">0</b></div></div>
-<div class="dlt"><div class="tbar"><i id="dlTb"></i></div><b id="dlTs">30s</b><span id="dlPr">Rodada 1/4</span></div>
-<div class="dlar" id="dlA"><div class="dlins" id="dlIns"></div><div class="dlrt" id="dlRt"></div></div>
+<div class="dlt"><div class="tbar"><i id="dlTb"></i></div><b id="dlTs">30s</b><span id="dlPr">Jogo 1/4</span></div>
+<div class="dlar" id="dlA"><div class="dlins" id="dlIns"></div><div class="dlrt" id="dlRt"></div><div class="dlintro" id="dlIntro" hidden></div></div>
 <div class="dlcount" id="dlCount" hidden><span id="dlCn">3</span><small id="dlVs"></small></div>
 </section>
 </div></main></div>
@@ -966,25 +986,34 @@ const RONDAS=[
 {n:'Pedras rolando!',d:'Pare as pedras, não toque nas casas',faz:'Toque nas PEDRAS',fi:'🪨',nao:'🏠',fr:'Deslizamento: pedras descem o morro!',bg:'linear-gradient(160deg,#ffd27a,#f2742b 60%,#a8541f)',g:['🪨','🪨','🪨'],b:['🏠'],pg:40,mv:'rola',ev:.42},
 {n:'Plante no morro!',d:'Toque nos buracos para plantar árvores',faz:'Toque nos BURACOS',fi:'🕳️',nao:'🏚️',fr:'Raízes das árvores seguram o solo!',bg:'linear-gradient(#bdf5a8,#5fbf4a 55%,#8a5a2b 55%)',g:['🕳️'],b:['🏚️'],pg:30,mv:'pula',ev:.36},
 {n:'Resgate na enchente!',d:'Salve as pessoas e os bichinhos',faz:'Toque nas PESSOAS',fi:'🧒🐶',nao:'🦆',fr:'Na enchente, vá para um lugar alto!',bg:'linear-gradient(#9ad7ff,#2f8be0 45%,#1b5fa8)',g:['🧒','👵','🐶','🐱','👨'],b:['🦆'],pg:50,mv:'boia',ev:.4}];
-const RD=7.5;
-const dlPlano=seed=>{const out=[];RONDAS.forEach((R,ri)=>{const r=rng(seed*7+ri*101+3);let t=ri*RD+1.0;let k=0;while(t<ri*RD+RD-0.6){const bad=r()<.24;const arr=bad?R.b:R.g;out.push({id:ri+'_'+(k++),ri,t,bad,e:arr[Math.floor(r()*arr.length)],x:10+r()*80,y:24+r()*62,sp:.85+r()*.5});t+=R.ev*(.7+r()*.6)}});return out};
+const W=[[0,7],[9.5,16],[18.5,25],[27.5,34]],TOT=34,INTRO=2.5;
+const dlPlano=seed=>{const out=[];RONDAS.forEach((R,ri)=>{const r=rng(seed*7+ri*101+3);let t=W[ri][0]+0.3;let k=0;while(t<W[ri][1]-0.6){const bad=r()<.24;const arr=bad?R.b:R.g;out.push({id:ri+'_'+(k++),ri,t,bad,e:arr[Math.floor(r()*arr.length)],x:10+r()*80,y:24+r()*62,sp:.85+r()*.5});t+=R.ev*(.7+r()*.6)}});return out};
+const dlIntro=(ri,n,first)=>{const I=dq('dlIntro');const R=RONDAS[ri];const key=ri+'|'+(first?1:0);
+if(I.dataset.k!==key){I.dataset.k=key;I.style.background=R.bg;I.innerHTML=(first?'<div class="vs">'+esc(dq('dlVs').textContent)+'</div>':'')+'<small>Jogo '+(ri+1)+' de 4</small><b>'+R.n+'</b><div class="ins1"><span class="ok">👆 '+R.faz+' '+R.fi+'</span><span class="no">NÃO '+R.nao+'</span></div><div class="demo"><span class="dg">'+R.g[0]+'</span><span class="hand">👆</span><span class="pl">+'+R.pg+'</span></div><p>'+R.d+'</p><div class="cn" id="dlIcn"></div>';I.hidden=false;I.classList.remove('in');void I.offsetWidth;I.classList.add('in')}
+const c=dq('dlIcn');if(c.textContent!==String(n)){c.textContent=n;c.classList.remove('tk');void c.offsetWidth;c.classList.add('tk')}};
 const dlComeca=()=>{const e=DL.st;DL.play=true;DL.ac=0;DL.er=0;DL.fim=false;DL.done=false;DL.ri=-1;DL.its=dlPlano(e.seed);DL.el={};DL.hit={};
 const eu=e.eu==='host';dq('dlN1').textContent=sg('cv275_nome');dq('dlN2').textContent=eu?e.guest_nome:e.host_nome;
-dq('dlLobby').hidden=true;dq('dlPlay').hidden=false;dq('dlCount').hidden=false;dq('dlVs').textContent=sg('cv275_nome')+' x '+(eu?e.guest_nome:e.host_nome);
-const A=dq('dlA');A.querySelectorAll('.it,.fx').forEach(x=>x.remove());A.style.background=RONDAS[0].bg;dq('dlRt').innerHTML='';dlPlacar();
+dq('dlLobby').hidden=true;dq('dlPlay').hidden=false;dq('dlCount').hidden=true;dq('dlVs').textContent=sg('cv275_nome')+' x '+(eu?e.guest_nome:e.host_nome);
+const A=dq('dlA');A.querySelectorAll('.it,.fx').forEach(x=>x.remove());dq('dlIntro').dataset.k='';dq('dlIns').innerHTML='';A.style.background=RONDAS[0].bg;dq('dlRt').innerHTML='';dlPlacar();
 clearInterval(DL.iv);DL.iv=setInterval(dlTick,450);requestAnimationFrame(dlFrame)};
 const T0=()=>new Date(DL.st.inicio).getTime();
 const dlPos=(it,dt)=>{const R=RONDAS[it.ri];if(R.mv==='cai')return{x:it.x,y:-12+dt*42*it.sp,r:Math.sin(dt*4)*20,s:1,life:3.2/it.sp};
 if(R.mv==='rola')return{x:-12+dt*48*it.sp,y:it.y,r:it.bad?0:dt*400,s:1,life:2.6/it.sp};
 if(R.mv==='pula')return{x:it.x,y:it.y,r:0,s:Math.min(1,dt*6),life:1.25};
 return{x:it.x,y:it.y+Math.sin(dt*5)*4,r:Math.sin(dt*3)*10,s:Math.min(1,dt*5),life:1.6}};
-const dlFrame=()=>{if(!DL.play||DL.done)return;const t=(sNow()-T0())/1000;
-if(t<0){dq('dlCn').textContent=Math.ceil(-t);requestAnimationFrame(dlFrame);return}
+const dlFrame=()=>{if(!DL.play||DL.done)return;const t=(sNow()-T0())/1000;const A=dq('dlA');
 if(!dq('dlCount').hidden)dq('dlCount').hidden=true;
-const rem=Math.max(0,30-t);dq('dlTs').textContent=Math.ceil(rem)+'s';const tb=dq('dlTb');tb.style.width=(rem/30*100)+'%';tb.style.background=rem<8?'#e8344e':rem<15?'#f2a12b':'#3aa655';
-const ri=Math.min(3,Math.floor(t/RD));const A=dq('dlA');
-if(ri!==DL.ri&&!DL.fim){DL.ri=ri;for(const id in DL.el){const el=DL.el[id];el.classList.add('pop');setTimeout(()=>el.remove(),350);DL.hit[id]=1}DL.el={};DL.its.forEach(x=>{if(x.ri<ri)DL.hit[x.id]=1});const R=RONDAS[ri];A.style.background=R.bg;dq('dlPr').textContent='Rodada '+(ri+1)+'/4';dq('dlIns').innerHTML='<div class="ins1"><span class="ok">👆 '+R.faz+' '+R.fi+'</span><span class="no">NÃO '+R.nao+'</span></div><div class="ins2">'+R.fr+'</div>';const rt=dq('dlRt');rt.innerHTML='<b>'+R.n+'</b><small>'+R.d+'</small>';rt.classList.remove('in');void rt.offsetWidth;rt.classList.add('in')}
-if(!DL.fim)for(const it of DL.its){if(it.t>t||DL.hit[it.id])continue;const dt=t-it.t;const P=dlPos(it,dt);let el=DL.el[it.id];
+if(t<0){dlIntro(0,Math.ceil(-t),true);requestAnimationFrame(dlFrame);return}
+const rem=Math.max(0,TOT-t);dq('dlTs').textContent=Math.ceil(rem)+'s';const tb=dq('dlTb');tb.style.width=(rem/TOT*100)+'%';tb.style.background=rem<8?'#e8344e':rem<15?'#f2a12b':'#3aa655';
+let ri=3;for(let k=0;k<4;k++){if(t<W[k][1]){ri=k;break}}
+const intro=t<W[ri][0]&&!DL.fim;
+if(intro){if(DL.ri!==ri+.5){DL.ri=ri+.5;for(const id in DL.el){const el=DL.el[id];el.classList.add('pop');setTimeout(()=>el.remove(),350);DL.hit[id]=1}DL.el={};DL.its.forEach(x=>{if(x.ri<ri)DL.hit[x.id]=1});dq('dlIns').innerHTML=''}
+dlIntro(ri,Math.ceil(W[ri][0]-t),false);requestAnimationFrame(dlFrame);return}
+if(!dq('dlIntro').hidden){const I=dq('dlIntro');I.hidden=true;I.dataset.k=''}
+if(ri!==DL.ri&&!DL.fim){DL.ri=ri;const R=RONDAS[ri];A.style.background=R.bg;dq('dlPr').textContent='Jogo '+(ri+1)+'/4';
+dq('dlIns').innerHTML='<div class="ins1"><span class="ok">👆 '+R.faz+' '+R.fi+'</span><span class="no">NÃO '+R.nao+'</span></div><div class="ins2">'+R.fr+'</div>';
+const rt=dq('dlRt');rt.innerHTML='<b>VAI!</b>';rt.classList.remove('in');void rt.offsetWidth;rt.classList.add('in')}
+if(!DL.fim)for(const it of DL.its){if(it.ri!==ri||it.t>t||DL.hit[it.id])continue;const dt=t-it.t;const P=dlPos(it,dt);let el=DL.el[it.id];
 if(dt>P.life){if(el){el.remove();delete DL.el[it.id];DL.hit[it.id]=1}continue}
 if(!el){el=document.createElement('button');el.type='button';el.className='it'+(it.bad?' bad':'');el.textContent=it.e;el.dataset.id=it.id;A.appendChild(el);DL.el[it.id]=el}
 el.style.left=P.x+'%';el.style.top=P.y+'%';el.style.transform='translate(-50%,-50%) rotate('+P.r+'deg) scale('+P.s+')'}

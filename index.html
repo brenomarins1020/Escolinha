@@ -498,6 +498,18 @@ html.h640 .dlhead p{display:none}html.h640 .dlbtns button{min-height:52px;font-s
 @keyframes ntIn{from{opacity:0;transform:translateY(-120%) scale(.9)}to{opacity:1;transform:none}}
 @keyframes ntOut{to{opacity:0;transform:translateY(-60%)}}
 @media (prefers-reduced-motion:reduce){.ntf,.ntf.out{animation:none}}
+.dlins{position:absolute;left:8px;right:8px;top:8px;z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dlins:empty{display:none}
+.ins1{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ins1 span{font:800 clamp(14px,3.8vw,18px) Nunito,sans-serif;border:3px solid var(--line);border-radius:999px;padding:3px 12px;box-shadow:2px 2px 0 var(--line)}
+.ins1 .ok{background:#9be37f;color:#1d2433;animation:insP 1.2s ease-in-out infinite}.ins1 .no{background:#ff9aa8;color:#1d2433}
+.ins2{font:800 13px Nunito,sans-serif;background:rgba(255,255,255,.92);color:#1d2433;border:2px solid var(--line);border-radius:12px;padding:2px 10px;text-align:center}
+@keyframes insP{50%{transform:scale(1.06)}}
+.it.taken{animation:itTaken .42s forwards}
+@keyframes itTaken{40%{filter:drop-shadow(0 0 12px #e8344e)}to{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(40deg)}}
+.fx.opp{color:#fff;background:#e8344e;-webkit-text-stroke:0;font-size:15px;border:2px solid var(--line);border-radius:999px;padding:1px 9px}
+.fx.sm{font-size:16px;-webkit-text-stroke:0;color:#fff;background:#e8344e;border:2px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.ins1 .ok{animation:none}}
 </style>
 </head>
 <body>
@@ -773,7 +785,7 @@ html.h640 .dlhead p{display:none}html.h640 .dlbtns button{min-height:52px;font-s
 <div class="gbar"><a class="back" href="#inicio" data-go="inicio" aria-label="Voltar para a página principal"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1d2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Início</span></a><h1 class="gbt">Duelo ao vivo</h1><button class="chip" type="button" aria-controls="medPanel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8Z" fill="#ffc93c" stroke="#1d2433" stroke-width="2" stroke-linejoin="round"/></svg><b class="ptsN">0</b> pts</button></div>
 <main class="gpage" style="background:#ffe3ec"><div class="gbody dl">
 <section class="dls" id="dlLobby">
-<div class="dlhead"><h2>Sala de espera <em class="online"><i></i>ON-LINE</em></h2><p>Toque no nome de um colega. Quando ele tocar no seu nome também, começam 4 mini jogos rápidos!</p></div>
+<div class="dlhead"><h2>Sala de espera <em class="online"><i></i>ON-LINE</em></h2><p>Toque no nome de um colega. Quando ele tocar no seu também, vocês jogam o MESMO jogo ao mesmo tempo: quem tocar primeiro leva os pontos!</p></div>
 <div class="dlme" id="dlMe"><span class="spin"></span><div><b>Entrando na sala...</b></div></div>
 <h3 class="dlh3" id="dlH3">Colegas na sala:</h3>
 <ul class="dllist" id="dlList"><li class="vazio">Ninguém na sala ainda. Chame um colega para abrir o Duelo ao vivo!</li></ul>
@@ -782,7 +794,7 @@ html.h640 .dlhead p{display:none}html.h640 .dlbtns button{min-height:52px;font-s
 <div class="dlsc"><div class="dlrow me"><span class="dlnm" id="dlN1">Você</span><div class="dlbar"><i id="dlB1"></i></div><b id="dlS1">0</b></div>
 <div class="dlrow op"><span class="dlnm" id="dlN2">Adversário</span><div class="dlbar"><i id="dlB2"></i></div><b id="dlS2">0</b></div></div>
 <div class="dlt"><div class="tbar"><i id="dlTb"></i></div><b id="dlTs">30s</b><span id="dlPr">Rodada 1/4</span></div>
-<div class="dlar" id="dlA"><div class="dlrt" id="dlRt"></div></div>
+<div class="dlar" id="dlA"><div class="dlins" id="dlIns"></div><div class="dlrt" id="dlRt"></div></div>
 <div class="dlcount" id="dlCount" hidden><span id="dlCn">3</span><small id="dlVs"></small></div>
 </section>
 </div></main></div>
@@ -950,17 +962,17 @@ dq('dlList').addEventListener('click',e=>{const b=e.target.closest('button[data-
 document.querySelectorAll('.dlp').forEach(x=>x.classList.toggle('sel',x.dataset.id===DL.alvo));dlPing(false)});
 const sNow=()=>Date.now()+DL.off;
 const RONDAS=[
-{n:'Tire o lixo do bueiro!',d:'Toque no lixo antes de entupir',bg:'linear-gradient(#7ec8ff,#4a90d9 70%,#3b4a5a 70%)',g:['🥤','🧴','📦','🛍️','🥫'],b:['💧'],pg:30,mv:'cai',ev:.32},
-{n:'Pedras rolando!',d:'Pare as pedras, não toque nas casas',bg:'linear-gradient(160deg,#ffd27a,#f2742b 60%,#a8541f)',g:['🪨','🪨','🪨'],b:['🏠'],pg:40,mv:'rola',ev:.42},
-{n:'Plante no morro!',d:'Toque nos buracos para plantar árvores',bg:'linear-gradient(#bdf5a8,#5fbf4a 55%,#8a5a2b 55%)',g:['🕳️'],b:['🏚️'],pg:30,mv:'pula',ev:.36},
-{n:'Resgate na enchente!',d:'Salve as pessoas e os bichinhos',bg:'linear-gradient(#9ad7ff,#2f8be0 45%,#1b5fa8)',g:['🧒','👵','🐶','🐱','👨'],b:['🦆'],pg:50,mv:'boia',ev:.4}];
+{n:'Tire o lixo do bueiro!',d:'Toque no lixo antes de entupir',faz:'Toque no LIXO',fi:'🥤📦',nao:'💧',fr:'Lixo entope o bueiro e causa alagamento!',bg:'linear-gradient(#7ec8ff,#4a90d9 70%,#3b4a5a 70%)',g:['🥤','🧴','📦','🛍️','🥫'],b:['💧'],pg:30,mv:'cai',ev:.32},
+{n:'Pedras rolando!',d:'Pare as pedras, não toque nas casas',faz:'Toque nas PEDRAS',fi:'🪨',nao:'🏠',fr:'Deslizamento: pedras descem o morro!',bg:'linear-gradient(160deg,#ffd27a,#f2742b 60%,#a8541f)',g:['🪨','🪨','🪨'],b:['🏠'],pg:40,mv:'rola',ev:.42},
+{n:'Plante no morro!',d:'Toque nos buracos para plantar árvores',faz:'Toque nos BURACOS',fi:'🕳️',nao:'🏚️',fr:'Raízes das árvores seguram o solo!',bg:'linear-gradient(#bdf5a8,#5fbf4a 55%,#8a5a2b 55%)',g:['🕳️'],b:['🏚️'],pg:30,mv:'pula',ev:.36},
+{n:'Resgate na enchente!',d:'Salve as pessoas e os bichinhos',faz:'Toque nas PESSOAS',fi:'🧒🐶',nao:'🦆',fr:'Na enchente, vá para um lugar alto!',bg:'linear-gradient(#9ad7ff,#2f8be0 45%,#1b5fa8)',g:['🧒','👵','🐶','🐱','👨'],b:['🦆'],pg:50,mv:'boia',ev:.4}];
 const RD=7.5;
-const dlPlano=seed=>{const out=[];RONDAS.forEach((R,ri)=>{const r=rng(seed*7+ri*101+3);let t=ri*RD+1.0;let k=0;while(t<ri*RD+RD-0.6){const bad=r()<.24;const arr=bad?R.b:R.g;out.push({id:ri+'_'+(k++),ri,t,bad,e:arr[Math.floor(r()*arr.length)],x:8+r()*80,y:12+r()*70,sp:.85+r()*.5});t+=R.ev*(.7+r()*.6)}});return out};
+const dlPlano=seed=>{const out=[];RONDAS.forEach((R,ri)=>{const r=rng(seed*7+ri*101+3);let t=ri*RD+1.0;let k=0;while(t<ri*RD+RD-0.6){const bad=r()<.24;const arr=bad?R.b:R.g;out.push({id:ri+'_'+(k++),ri,t,bad,e:arr[Math.floor(r()*arr.length)],x:10+r()*80,y:24+r()*62,sp:.85+r()*.5});t+=R.ev*(.7+r()*.6)}});return out};
 const dlComeca=()=>{const e=DL.st;DL.play=true;DL.ac=0;DL.er=0;DL.fim=false;DL.done=false;DL.ri=-1;DL.its=dlPlano(e.seed);DL.el={};DL.hit={};
 const eu=e.eu==='host';dq('dlN1').textContent=sg('cv275_nome');dq('dlN2').textContent=eu?e.guest_nome:e.host_nome;
 dq('dlLobby').hidden=true;dq('dlPlay').hidden=false;dq('dlCount').hidden=false;dq('dlVs').textContent=sg('cv275_nome')+' x '+(eu?e.guest_nome:e.host_nome);
 const A=dq('dlA');A.querySelectorAll('.it,.fx').forEach(x=>x.remove());A.style.background=RONDAS[0].bg;dq('dlRt').innerHTML='';dlPlacar();
-clearInterval(DL.iv);DL.iv=setInterval(dlTick,700);requestAnimationFrame(dlFrame)};
+clearInterval(DL.iv);DL.iv=setInterval(dlTick,450);requestAnimationFrame(dlFrame)};
 const T0=()=>new Date(DL.st.inicio).getTime();
 const dlPos=(it,dt)=>{const R=RONDAS[it.ri];if(R.mv==='cai')return{x:it.x,y:-12+dt*42*it.sp,r:Math.sin(dt*4)*20,s:1,life:3.2/it.sp};
 if(R.mv==='rola')return{x:-12+dt*48*it.sp,y:it.y,r:it.bad?0:dt*400,s:1,life:2.6/it.sp};
@@ -971,7 +983,7 @@ if(t<0){dq('dlCn').textContent=Math.ceil(-t);requestAnimationFrame(dlFrame);retu
 if(!dq('dlCount').hidden)dq('dlCount').hidden=true;
 const rem=Math.max(0,30-t);dq('dlTs').textContent=Math.ceil(rem)+'s';const tb=dq('dlTb');tb.style.width=(rem/30*100)+'%';tb.style.background=rem<8?'#e8344e':rem<15?'#f2a12b':'#3aa655';
 const ri=Math.min(3,Math.floor(t/RD));const A=dq('dlA');
-if(ri!==DL.ri&&!DL.fim){DL.ri=ri;for(const id in DL.el){const el=DL.el[id];el.classList.add('pop');setTimeout(()=>el.remove(),350);DL.hit[id]=1}DL.el={};DL.its.forEach(x=>{if(x.ri<ri)DL.hit[x.id]=1});const R=RONDAS[ri];A.style.background=R.bg;dq('dlPr').textContent='Rodada '+(ri+1)+'/4';const rt=dq('dlRt');rt.innerHTML='<b>'+R.n+'</b><small>'+R.d+'</small>';rt.classList.remove('in');void rt.offsetWidth;rt.classList.add('in')}
+if(ri!==DL.ri&&!DL.fim){DL.ri=ri;for(const id in DL.el){const el=DL.el[id];el.classList.add('pop');setTimeout(()=>el.remove(),350);DL.hit[id]=1}DL.el={};DL.its.forEach(x=>{if(x.ri<ri)DL.hit[x.id]=1});const R=RONDAS[ri];A.style.background=R.bg;dq('dlPr').textContent='Rodada '+(ri+1)+'/4';dq('dlIns').innerHTML='<div class="ins1"><span class="ok">👆 '+R.faz+' '+R.fi+'</span><span class="no">NÃO '+R.nao+'</span></div><div class="ins2">'+R.fr+'</div>';const rt=dq('dlRt');rt.innerHTML='<b>'+R.n+'</b><small>'+R.d+'</small>';rt.classList.remove('in');void rt.offsetWidth;rt.classList.add('in')}
 if(!DL.fim)for(const it of DL.its){if(it.t>t||DL.hit[it.id])continue;const dt=t-it.t;const P=dlPos(it,dt);let el=DL.el[it.id];
 if(dt>P.life){if(el){el.remove();delete DL.el[it.id];DL.hit[it.id]=1}continue}
 if(!el){el=document.createElement('button');el.type='button';el.className='it'+(it.bad?' bad':'');el.textContent=it.e;el.dataset.id=it.id;A.appendChild(el);DL.el[it.id]=el}
@@ -983,11 +995,12 @@ const it=DL.its.find(x=>x.id===id);const R=RONDAS[it.ri];const A=dq('dlA');const
 let d;if(it.bad){d=-20;DL.er++;A.classList.remove('shk');void A.offsetWidth;A.classList.add('shk');dlFx(A,x,y,'-20','neg');b.classList.add('pop-bad')}
 else{d=R.pg;dlFx(A,x,y,'+'+d,'pos');if(R.mv==='pula'){b.textContent='🌳';b.classList.add('grow')}else if(R.mv==='boia'){b.classList.add('up')}else b.classList.add('pop')}
 DL.ac=Math.max(0,DL.ac+d);delete DL.el[id];setTimeout(()=>b.remove(),450);
+if(!it.bad&&DL.sala){const sala=DL.sala;rpc('cv275_duelo_pega',{p_sala:sala,p_id:pid,p_item:id}).then(ok=>{if(ok===false&&DL.play&&DL.sala===sala){DL.ac=Math.max(0,DL.ac-d);dlFx(A,x,y+30,esc(dq('dlN2').textContent)+' pegou antes!','neg sm');rpc('cv275_duelo_prog',{p_sala:DL.sala,p_id:pid,p_ac:DL.ac,p_er:DL.er,p_fim:false}).catch(()=>{});dlPlacar()}}).catch(()=>{})}
 const s1=dq('dlS1');s1.classList.remove('bump');void s1.offsetWidth;s1.classList.add('bump');
 rpc('cv275_duelo_prog',{p_sala:DL.sala,p_id:pid,p_ac:DL.ac,p_er:DL.er,p_fim:false}).catch(()=>{});dlPlacar()});
 const dlAcabei=()=>{if(DL.fim)return;DL.fim=true;const A=dq('dlA');A.querySelectorAll('.it').forEach(x=>x.remove());const rt=dq('dlRt');rt.innerHTML='<b>Tempo!</b><small>Esperando '+esc(dq('dlN2').textContent)+'...</small>';rt.classList.remove('in');void rt.offsetWidth;rt.classList.add('in','stay');
 rpc('cv275_duelo_prog',{p_sala:DL.sala,p_id:pid,p_ac:DL.ac,p_er:DL.er,p_fim:true}).catch(()=>{})};
-const dlPlacar=()=>{const e=DL.st;if(!e)return;const eu=e.eu==='host';const oa=eu?e.guest_ac:e.host_ac;const ma=DL.play||DL.done?DL.ac:(eu?e.host_ac:e.guest_ac);
+const dlPlacar=()=>{const e=DL.st;if(!e)return;if(DL.play&&!DL.fim&&e.pegos){const A=dq('dlA');const ar=A.getBoundingClientRect();e.pegos.forEach(id=>{if(DL.hit[id])return;DL.hit[id]=1;const el=DL.el[id];if(!el)return;delete DL.el[id];const br=el.getBoundingClientRect();dlFx(A,br.left-ar.left+br.width/2,br.top-ar.top,esc(dq('dlN2').textContent),'opp');el.classList.add('taken');setTimeout(()=>el.remove(),420)})}const eu=e.eu==='host';const oa=eu?e.guest_ac:e.host_ac;const ma=DL.play||DL.done?DL.ac:(eu?e.host_ac:e.guest_ac);
 if(!DL.done)beat('Duelo x '+(eu?e.guest_nome:e.host_nome)+' '+ma+' a '+oa);
 const s2=dq('dlS2');if(s2.textContent!==String(oa)){s2.classList.remove('bump');void s2.offsetWidth;s2.classList.add('bump')}
 dq('dlS1').textContent=ma;s2.textContent=oa;const M=Math.max(800,ma,oa);dq('dlB1').style.width=(ma/M*100)+'%';dq('dlB2').style.width=(oa/M*100)+'%';

@@ -587,6 +587,11 @@ html.h640 .big .bigt svg{display:none}html.h640 .pk .tile.duelo.big .onq{display
 html.h640 .big .bigt b{font-size:clamp(22px,4.6vh,34px)!important}html.h640 .big .cta{padding:2px 14px;font-size:17px!important}
 html.h500 .big .online{display:none!important}html.h500 .pk .tile.duelo.big{gap:3px;padding:6px}
 .pk .tile.duelo.big{overflow:hidden}
+.big .bigt b{font-size:clamp(24px,min(7vw,4.2vh),44px)!important}
+.big .cta{font-size:clamp(16px,min(4.6vw,2.8vh),24px)!important;padding:3px 16px!important}
+.pk .tile.duelo.big{gap:4px;padding:8px 10px}
+@media(max-width:600px){.big .bigt svg{display:none}.big .bigt{gap:6px}.big .online{font-size:10px!important;padding:1px 7px 1px 5px!important}}
+@media(max-height:700px){.pk .tile.duelo.big .onq{display:none}}
 </style>
 </head>
 <body>
@@ -1185,7 +1190,7 @@ ups.slice(0,2).forEach(u=>{const passou=dns.filter(d=>d.p>u.p).map(d=>d.eu?'voc�
 dns.filter(d=>d.eu).forEach(d=>notif(false,'<b>Você</b> caiu para <b>'+d.p+'º lugar</b>. Jogue de novo para recuperar!'));
 if(!ups.length)dns.filter(d=>!d.eu).slice(0,1).forEach(d=>notif(false,'<b>'+esc(d.n)+'</b> desceu para <b>'+d.p+'º lugar</b>'))}
 rkPos=pos}).catch(()=>{})};
-const VER='v21';
+const VER='v22';
 const idle=()=>!G.running&&!DL.play&&!DL.lob&&document.getElementById('fim').hidden&&document.getElementById('splash').hidden&&document.getElementById('nomeCard').hidden&&document.getElementById('rkCard').hidden;
 let novaVer=false;const verChk=()=>{if(window.top!==window||location.protocol==='file:')return;fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)novaVer=true;if(novaVer&&idle()&&!document.getElementById('v-home').hidden)location.reload()}).catch(()=>{})};
 setInterval(verChk,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verChk()});
